@@ -1,0 +1,14 @@
+#admin-panel-customers .admin-user-filters { display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px; }
+#admin-panel-customers label { display:grid;gap:8px;min-width:0; }
+#admin-panel-customers :is(input,select,textarea) { box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #cdd9e8;border-radius:8px;background:#fff;color:#18385e;font:inherit; }
+#admin-panel-customers input[type=file] { max-width:300px;font-size:12px; }
+#admin-panel-customers #customers-list { display:grid; }
+#admin-panel-customers .admin-record p { color:#53677f;font-size:13px;overflow-wrap:anywhere; }
+#admin-panel-customers .admin-record-head { display:flex;justify-content:space-between;flex-wrap:wrap; }
+#admin-panel-customers summary { cursor:pointer;min-height:44px;display:list-item;color:#244b80;font-weight:650; }
+#admin-panel-customers details.admin-composer { display:block; }
+#admin-panel-customers #customers-api-form { display:grid;gap:12px;margin:18px 0; }
+#admin-panel-customers #customers-token-result { margin-top:16px; }
+#admin-panel-customers #customers-token { font-family:monospace;overflow-wrap:anywhere; }
+#admin-panel-customers #customers-status { margin:16px 0;color:#234d86;overflow-wrap:anywhere; }
+#admin-panel-customers [hidden] { display:none!important; }

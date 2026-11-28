@@ -1,0 +1,8 @@
+.wrangler/
+**/.wrangler/**
+node_modules/
+.git/
+.env*
+.dev.vars*
+*.sqlite*
+**/*.sqlite*

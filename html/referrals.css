@@ -1,0 +1,64 @@
+#referral-dialog {box-sizing:border-box;width:calc(100% - 28px);max-width:480px;max-height:calc(100dvh - 36px);padding:24px;margin:auto;border:1px solid #45424f;border-radius:24px;background:#17181e;color:#f4f1f5;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 100px #0009;}
+#referral-dialog::backdrop {background:#07080bd9;}
+#referral-dialog [hidden] {display:none!important;}
+.referral-header {display:flex;align-items:flex-start;gap:16px;justify-content:space-between;}
+.referral-eyebrow {font-size:10px;letter-spacing:.16em;color:#d3acbb;font-weight:700;}
+#referral-title {font-size:24px;letter-spacing:-.7px;line-height:1.2;margin:7px 0 0;}
+#referral-dialog button {padding:11px 16px;min-height:44px;border:1px solid #56505e;border-radius:10px;color:#f7f0f4;background:#2c2933;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;cursor:pointer;}
+#referral-dialog #referral-close {background:transparent;border:0;font-size:28px;padding:0;width:44px;flex-shrink:0;}
+#referral-status {font-size:13px;color:#ecc8d3;min-height:20px;overflow-wrap:anywhere;}
+.referral-label {font-size:12px;color:#b8b1c0;margin:0 0 8px;}
+.referral-code-row {display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px;border:1px solid #4a3b48;background:#211d27;border-radius:12px;}
+#referral-code {font:600 16px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;color:#f3ccdc;}
+.referral-help {font-size:12px;line-height:1.6;color:#afa9b7;}
+.referral-balance {padding:22px;margin:24px 0;border-radius:16px;background:linear-gradient(125deg,#382a39,#242331);border:1px solid #635063;}
+.referral-balance>span {font-size:12px;color:#d5c4d7;}
+.referral-balance>strong {display:block;font-size:38px;line-height:1.3;letter-spacing:-1px;margin:6px 0 18px;}
+.referral-balance>div {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:10px;color:#c3b6c9;}
+.referral-balance b {display:block;font-size:14px;color:#f6edf8;margin-top:4px;}
+#referral-dialog h3 {font-size:17px;margin:22px 0 12px;}
+#referral-dialog form {padding-bottom:24px;border-bottom:1px solid #35333e;}
+#referral-dialog label {display:block;font-size:12px;color:#d0c8d4;margin:12px 0 6px;}
+#referral-dialog input,#referral-dialog select {box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:48px;border:1px solid #4c4554;border-radius:10px;padding:12px;background:#101116;color:#f7eff7;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+#referral-dialog #referral-withdraw {width:100%;background:#edbdce;color:#261b22;border:0;}
+#referral-dialog :disabled {opacity:.45;cursor:default;}
+#referral-dialog :focus-visible {outline:2px solid #edbdce;outline-offset:3px;}
+.referral-history-row {display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #34313b;font-size:12px;}
+.referral-history-row strong {color:#d5c1d5;}
+#bottomnav .nav-services {-webkit-touch-callout:none;user-select:none;}
+#key-prompt-overlay .referral-login-label {margin-top:22px;}
+#key-prompt-overlay .referral-login-label span {color:#a9abb3;font-weight:400;}
+#key-prompt-overlay #login-referral-code {margin:0;padding:15px 0;border:0;border-radius:0;background:transparent;color:#f4f4f5;font-size:16px;line-height:1.4;text-align:left;outline:none;}
+#key-prompt-overlay #login-referral-code::placeholder {color:#93959e;font-size:14px;}
+#key-prompt-overlay #login-referral-help {font-size:12px;line-height:1.6;color:#a9abb3;margin:9px 0 0;}
+/* Admin: balances first, sensitive access details available on expansion. */
+#key-generator-card {max-width:1120px;background:linear-gradient(155deg,#1c1b25,#11131c 60%);}
+.admin-metrics {grid-template-columns:repeat(4,minmax(0,1fr)) 1.5fr;}
+.admin-metrics .admin-pending-metric {border-color:#6c4a60;background:linear-gradient(130deg,#422c3c,#26212e);}
+.admin-pending-metric small {font-size:11px;color:#d4baca;}
+.admin-metrics strong {font-variant-numeric:tabular-nums;font-size:26px;}
+.admin-search {padding:18px;margin-bottom:24px;border:1px solid #35333f;border-radius:14px;background:#ffffff03;}
+.admin-search>label {display:block;font-size:12px;color:#d5c9d7;margin-bottom:9px;}
+.admin-search>div {display:flex;gap:8px;}
+#admin-search {min-width:0;flex:1;}
+#admin-dashboard .admin-search input,#admin-withdrawal-filter,#admin-dashboard .admin-credit-form input {box-sizing:border-box;min-height:44px;padding:10px 12px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid #514758;border-radius:9px;background:#101119;color:#f3edf5;}
+.admin-search .admin-help {margin-bottom:0;}
+.admin-record {background:linear-gradient(135deg,#22212c,#191b25);box-shadow:0 4px 20px #0001;}
+#admin-dashboard .admin-record-head strong {font-family:ui-monospace,monospace;color:#f0ccdf;overflow-wrap:anywhere;}
+.admin-balance-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0;}
+.admin-balance-grid span {display:block;font-size:10px;color:#b7aabd;}
+.admin-balance-grid strong {display:block;font-size:20px;font-weight:650;margin-top:5px;color:#f1e7f3;}
+.admin-credit-form {padding:14px;background:#11131b88;border-radius:10px;margin-bottom:16px;}
+.admin-credit-form label {display:block;font-size:12px;color:#d8c8dd;margin-bottom:8px;}
+.admin-credit-form>div {display:flex;gap:8px;}
+.admin-credit-form input {width:100%;min-width:0;}
+.admin-credit-form button {white-space:nowrap;}
+.admin-access-details {padding-top:14px;border-top:1px solid #3a3442;}
+.admin-access-details summary {font-size:12px;color:#c7b7cf;cursor:pointer;min-height:30px;}
+.admin-access-details .admin-code-row {margin-top:10px;}
+#admin-withdrawal-filter {margin:8px 0 20px;display:block;min-width:200px;}
+.state-pending {background:#493923;color:#f2cf91;}.state-paid {background:#153c32;color:#9ce4c7;}.state-rejected {background:#472531;color:#ffa4b7;}
+.admin-withdrawal-amount {font-size:30px;font-weight:650;margin:0;letter-spacing:-.8px;color:#f7eefa;}
+@media(max-width:850px){.admin-metrics {grid-template-columns:repeat(4,minmax(0,1fr));}.admin-pending-metric {grid-column:1/-1;display:flex;align-items:center;gap:15px;}.admin-pending-metric strong {margin:0;}.admin-toolbar {align-items:stretch;flex-direction:column;}.admin-tabs {overflow-x:auto;}.admin-tabs button {flex-shrink:0;}}
+@media(max-width:500px){.admin-metrics {grid-template-columns:1fr 1fr;}.admin-search>div {flex-wrap:wrap;}.admin-search input {flex-basis:100%!important;}.admin-balance-grid strong {font-size:18px;}.admin-pending-metric {flex-wrap:wrap;}#admin-dashboard .admin-tabs button {padding:10px;}}
+@media(prefers-reduced-motion:no-preference){#referral-dialog[open] {animation:referral-enter .18s ease-out;}@keyframes referral-enter{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}}

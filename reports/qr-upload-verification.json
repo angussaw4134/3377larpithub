@@ -1,0 +1,14 @@
+{
+  "deployment": "1e1b6182-7ee1-41ac-ac6b-227434ed7c66",
+  "assetsMatch": {
+    "highzone.js": true,
+    "highzone.css": true
+  },
+  "unitTestsPassed": 10,
+  "browser": {
+    "pngConvertedToJPEG": true,
+    "imagePersistedAfterReload": true,
+    "restoreOriginal": true
+  },
+  "physicalIPhoneGalleryTested": false
+}

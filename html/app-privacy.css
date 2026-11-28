@@ -1,0 +1,47 @@
+#app-privacy-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  background: #121212;
+  pointer-events: none;
+}
+#app-privacy-cover[hidden] { display: none; }
+#app-privacy-cover img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.app-privacy-demo {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  color: #ffdf32;
+  font: 700 16px/1.2 Arial, sans-serif;
+  letter-spacing: 1.5px;
+}
+#privacy-log-dialog {
+  box-sizing: border-box;
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 1px solid #48515a;
+  border-radius: 18px;
+  background: #15191e;
+  color: #f5f7fa;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: auto;
+}
+#privacy-log-dialog::backdrop { background: #000b; }
+#privacy-log-dialog header { display:flex; align-items:center; gap:12px; justify-content:space-between; }
+#privacy-log-dialog h2 { margin:0; font-size:21px; }
+#privacy-log-dialog button { min-height:44px; padding:10px 14px; border:1px solid #48515a; border-radius:9px; background:#252e38; color:#fff; font:inherit; cursor:pointer; }
+#privacy-log-dialog button:focus-visible { outline:3px solid #b5e9ff; outline-offset:2px; }
+#privacy-log-dialog .privacy-log-actions { display:flex; flex-wrap:wrap; gap:8px; }
+#privacy-log-dialog #privacy-log-start { background:#b5e9ff; color:#132632; }
+#privacy-log-dialog .privacy-log-note { color:#bbc5ce; font-size:13px; }
+#privacy-log-output { white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.6 ui-monospace,monospace; background:#0d1014; padding:12px; border-radius:8px; max-height:42dvh; overflow:auto; user-select:text; -webkit-user-select:text; }
+#privacy-log-manual { box-sizing:border-box; width:100%; height:160px; background:#fff; color:#111; font:16px monospace; user-select:text; -webkit-user-select:text; }

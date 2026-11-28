@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="en" style="background-color:#121212;color-scheme:dark">
+    <head>
+        <meta charset="UTF-8"/>
+        <!-- The migration admin route exposes only the password-protected dialog. -->
+        <script src="camera-torch.js?v=2"></script>
+<script>
+          if (new URLSearchParams(location.search).get('migrationAdmin') === '1') {
+            document.documentElement.classList.add('migration-admin-route');
+          } else {
+            // Presentation only: access and PIN checks still run before unlocking.
+            try {
+              if (localStorage.getItem('demoActivationToken')) document.documentElement.classList.add('has-stored-key', 'returning-login');
+            } catch {}
+          }
+        </script>
+        <style>
+          html.migration-admin-route body > :not(#key-generator-modal) { display: none !important; }
+          html.migration-admin-route body { background: #fff !important; }
+        </style>
+        <meta name="color-scheme" content="dark"/>
+        <style id="startup-colors">html,body{background-color:#121212;color:#f2f2f2;color-scheme:dark}</style>
+        <style id="qr-demo-disclaimer">
+          .lic-qr-wrap { position: absolute; left: calc(51.5% + 6px); top: 52.1%; width: 43%; z-index: 2; }
+          .lic-qr-wrap > .lic-qr { position: static; display: block; width: 100%; }
+          .lic-qr-demo-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; pointer-events: none; }
+          .lic-qr-demo-label > span { display: block; width: 100%; padding: 8px 4px; border: 2px solid #111; background: #fff; color: #111; font: 800 clamp(11px, 3.2vw, 22px)/1.25 Arial, sans-serif; text-align: center; overflow-wrap: anywhere; }
+        </style>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <!-- Request the full Home Screen viewport; opaque black mode reserved 59px on the tested iPhone. -->
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+        <meta name="theme-color" content="#121212"/>
+        <!-- iOS Home Screen launch backgrounds, before web content paints. -->
+        <link rel="apple-touch-startup-image" href="startup/dark-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1136x640.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1334x750.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2208x1242.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2436x1125.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2532x1170.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2556x1179.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1792x828.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2688x1242.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2778x1284.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2796x1290.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2622x1206.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2868x1320.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <link rel="apple-touch-startup-image" href="startup/dark-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="startup/dark-2736x1260.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)">
+        <script>
+          if (navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
+            document.documentElement.classList.add('ios-home-screen');
+          }
+        </script>
+        <meta name="apple-mobile-web-app-title" content="𝖲ervice NSW"/>
+        <link rel="icon" type="image/svg+xml" href="/logo.svg?v=2"/>
+        <link rel="apple-touch-icon" sizes="180x180" href="/logo.png?v=demo-2"/>
+        <title>𝖲ervice NSW</title>
+        <style>:root { --bg: #0d0d0f; --bg-panel: #16191c; --white: #f2f2f2; --dim: #aeb7bc; --nsw-red: #d81f3f; --nav-h: 88px;  /* height reserved for bottom nav */ --top-h: 56px;  /* height reserved for fixed top bar */ --maxw: 430px; } * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } button { background: transparent; border: 0; color: inherit; font: inherit; padding: 0; } html, body { margin: 0; height: 100%; background: #121212; position: fixed; inset: 0; overflow: hidden; } body { font-family: "SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; display: flex; justify-content: center; align-items: stretch; color: var(--white); overscroll-behavior: none; } /* ---------- phone frame ---------- */#app { position: relative; width: 100%; max-width: var(--maxw); height: 100%; background: var(--bg); overflow: hidden; } /* ---------- screens ---------- */.screen { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--bg); } .screen.active { display: flex; } /* scroll body inside a page */.scroll { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .scroll::-webkit-scrollbar { display: none; } img.block { display: block; width: 100%; height: auto; } /* ============================================================
+     SPLASH
+  ============================================================ */#screen-splash { background: #000; } #screen-splash .login-img { width: 100%; height: 100%; object-fit: cover; display: block; } /* ============================================================
+     FACE ID â native-style, drops out of the Dynamic Island
+  ============================================================ */#faceid-di { position: absolute; z-index: 70; top: calc(env(safe-area-inset-top) + 11px); left: 50%; transform: translateX(-50%); width: 126px; height: 34px; border-radius: 20px; background: #000; display: flex; align-items: center; justify-content: center; gap: 12px; overflow: hidden; opacity: 0; pointer-events: none; box-shadow: 0 6px 22px rgba(0,0,0,.55); transition: width .5s cubic-bezier(.32,1.35,.5,1),
+               height .5s cubic-bezier(.32,1.35,.5,1),
+               border-radius .5s ease, opacity .25s ease; } #faceid-di.show { opacity: 1; } #faceid-di.expand { width: 232px; height: 96px; border-radius: 28px; } .di-glyph { position: relative; width: 42px; height: 42px; flex: 0 0 auto; } .di-face, .di-check { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; } .di-face { color: #fff; opacity: 0; transition: opacity .25s ease .15s; } #faceid-di.expand .di-face { opacity: 1; } .di-face svg { width: 42px; height: 42px; } .di-face.scanning { animation: faceGlow 1s ease-in-out infinite; } @keyframes faceGlow{ 0%, 100% {  opacity: .5; }  50% {  opacity: 1; } } .di-check { color: #31c66b; opacity: 0; transform: scale(.5); transition: opacity .3s ease, transform .3s cubic-bezier(.34,1.56,.64,1); } .di-check svg { width: 38px; height: 38px; } .di-check.show { opacity: 1; transform: scale(1); } .di-text { color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap; opacity: 0; transition: opacity .25s ease .2s; } #faceid-di.expand .di-text { opacity: 1; } /* ============================================================
+     FIXED TOP BAR (home)
+  ============================================================ */.topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 30;  /* dark space above the logo â matches the original screenshot's status-bar
+       gap in preview, and uses the real notch/status-bar inset on device */ padding-top: max(env(safe-area-inset-top), 52px); background: #121212;  /* same as the screenshot's background */ } .topbar img { display: block; width: 100%; height: auto; } /* transparent hotspots over bell + profile (right side) */.topbar .hit { position: absolute; top: max(env(safe-area-inset-top), 52px); bottom: 0; } .topbar .hit-bell { right: 16%; width: 13%; } .topbar .hit-profile { right: 2%; width: 13%; } /* ============================================================
+     HOME body
+  ============================================================ */.home-scroll { padding-top: var(--top-h); padding-bottom: var(--nav-h); background: #121212; } /* lighter panel behind Featured + Services (matches the screenshot) */.lower-panel { background: #22272b; border-radius: 18px 18px 0 0; padding-top: 2px; margin-top: 6px; } .section-title { color: var(--white); font-size: 20px; font-weight: 600; letter-spacing: -.2px; margin: 22px 0 14px; padding: 0 16px; } /* favourites carousel (external, editable file) */.fav-frame { width: 100%; height: 244px; border: 0; display: block; background: var(--bg); } /* featured carousel â horizontal scroll of one wide strip */.featured-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 16px 4px 1px; } .featured-scroll::-webkit-scrollbar { display: none; } .featured-scroll img { display: block; height: 168px; width: auto; max-width: none; } .featured-inner { position: relative; display: inline-block; } .featured-hit { position: absolute; top: 0; height: 100%; background: transparent; cursor: pointer; } /* services list image + tappable hotspots */.hotspot-wrap { position: relative; margin-top: 4px; } .hotspot { position: absolute; left: 3%; width: 94%; background: transparent; cursor: pointer; } .hotspot:active { background: rgba(255,255,255,.06); border-radius: 10px; } /* grey strip over the top of the services image â hides its baked-in dark rounded corners */#homeServices::after { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 18px; background: #22272b; pointer-events: none; } /* services section rendered as image slices (header / rows / footer) */.svc-slice { position: relative; overflow: hidden; } .svc-slice > img { display: block; width: 100%; } .svc-row { cursor: pointer; transition: transform .15s ease; } .svc-row:active { background: rgba(255,255,255,.04); } .reordering .svc-row { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; } .svc-row.dragging { z-index: 5; transition: none; cursor: grabbing; box-shadow: 0 6px 18px rgba(0,0,0,.55); } .svc-hit { position: absolute; background: transparent; border: 0; cursor: pointer; } .wallet-expiry { position: absolute; top: 34.7%; left: 16%; width: 42%; height: 3%; background: #353b3f; color: #f2f2f2; display: flex; align-items: center; font: 600 clamp(11px,3.6vw,15px)/1 -apple-system,BlinkMacSystemFont,sans-serif; pointer-events: none; } /* ============================================================
+     BOTTOM NAV (shared: home / services / wallet)
+  ============================================================ */#bottomnav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 40; display: none; background: #000; } #bottomnav.show { display: block; } #bottomnav img { display: block; width: 100%; height: auto; } #bottomnav .navhit { position: absolute; top: 0; bottom: 0; width: 33.333%; } #bottomnav .nav-home { left: 0; } #bottomnav .nav-services { left: 33.333%; } #bottomnav .nav-wallet { left: 66.666%; } /* toast shown after saving the services order */#svcToast { position: absolute; left: 4%; right: 4%; bottom: calc(var(--nav-h) + 14px); z-index: 60; background: #f4f5f4; color: #242a2e; border-radius: 8px; padding: 11px 18px; text-align: left; font: 400 clamp(13px,3.7vw,15px)/1.2 -apple-system,BlinkMacSystemFont,sans-serif; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease; } #svcToast.show { opacity: 1; transform: none; } /* ============================================================
+     LICENSE page (independent top bar) + placeholders
+  ============================================================ */.lic-topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 30; padding-top: env(safe-area-inset-top); background: #000; border-bottom: 1px solid #1e1e22; } .lic-topbar .row { height: 52px; display: flex; align-items: center; padding: 0 8px; } .lic-back { background: none; border: 0; color: var(--white); display: flex; align-items: center; gap: 4px; font-size: 16px; padding: 8px; cursor: pointer; } .lic-title { position: absolute; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; pointer-events: none; } .lic-scroll { padding-top: 64px; padding-bottom: 24px; } /* licence page â placement reference + overlaid assets */.lic-stage { position: relative; background: #121212; } /* red revealed when the body is pulled up at the bottom */.lic-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 280px; background: #e13c3c; z-index: 0; } .acct-row { padding: 16px 4px; border-bottom: 1px solid #23272b; color: #f2f2f2; font-size: 16px; } .lic-topwrap { position: sticky; top: 0; z-index: 10; background: #000; } .lic-top { display: block; width: 100%; height: auto; } .lic-video-wrap { position: relative; overflow: hidden; } .lic-qr { position: absolute; left: calc(51.5% + 6px); top: 52.1%; width: 43%; z-index: 2; } #screen-license .scroll { overscroll-behavior: none; } /* app-switcher privacy cover: whole licence page, top bar kept on top */#licSwitcher { position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; background: #000; } #licSwitcher[hidden] { display: none; } .lic-switcher-cover { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: 50% 50%; } /* ================= layered licence card (no screen recording) =================
+     The card box is 1164 x 1653 design units â identical to what the old video
+     showed (red bar + content) â so the QR / Refreshed overlays keep their spots.
+     All positions are % of that box, measured off the reference frame. */.lic-card { position: relative; width: 100%; aspect-ratio: 1164 / 1715; background: #121312; overflow: hidden; font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif; } .lic-card > * { position: absolute; pointer-events: none; } .lic-photo-img { pointer-events: auto !important; cursor: pointer; z-index: 10; object-fit: cover !important; object-position: center top; width: 100%; height: 100%; background: #f8f5f2; } .lic-holo { left: -16%; top: 32.36%; width: 132%; height: 47.54%; border: 0; opacity: .3; filter: none; -webkit-mask-image: url("license%20page/layers/hologram-mask.png"); -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-image: url("license%20page/layers/hologram-mask.png"); mask-size: 100% 100%; mask-repeat: no-repeat; } .lic-holo canvas { display: block; width: 100%; height: 100%; } .lic-redbar { left: 0; top: 0; width: 100%; height: auto; } /* animated waratah: a small window onto the original licence recording,
+     cropped to just the logo box (video px 48,98 -> 138,218) */.lic-nsw { left: 4.1%; top: 5.2%; width: 7.7%; aspect-ratio: 90 / 120; overflow: hidden; } .lic-nsw video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .lic-photo { left: 29.5%; top: 6.2%; width: 41%; aspect-ratio: 4100 / 4759; height: auto; object-fit: cover; object-position: 50% 0%; } .lic-name { left: 0; top: 39.8%; width: 100%; text-align: center; color: #f2f2f2; font-weight: 700; font-size: min(5.7vw,24.5px); line-height: 1; letter-spacing: normal;  font-family: Arial, Helvetica, sans-serif; font-style: normal; } .lic-div { left: 2.6%; width: 94.8%; height: 1px; background: #55595c; } .lic-lbl { left: calc(8.6% - 15px); color: #fff; font-weight: 400; font-size: min(3.8vw,16.3px); line-height: 1.15;  letter-spacing: normal; font-family: Arial, Helvetica, sans-serif; font-style: normal; } .lic-val.sm { font-size: min(4.9vw,21px); } .lic-val { left: calc(8.6% - 15px); color: #fff; font-weight: 700; font-size: min(5.6vw,24.1px); line-height: 1.1; letter-spacing: normal;  font-family: Arial, Helvetica, sans-serif; font-style: normal; } /* live "Refreshed" box, top-right over the licence video */.lic-refreshed { position: absolute; top: calc(4.81% + 20px); right: 4%; width: 34%; text-align: right; z-index: 20; pointer-events: none; transform: translateX(130px);  /* starts off-screen */ transition: transform .4s cubic-bezier(.25,.46,.45,.94); } .lic-refreshed p { margin: 0; font-weight: 700; color: #d3d6da; } .lic-refreshed .label { font-size: 13px; letter-spacing: .1px; } #lic-date { margin-top: 3px; font-size: 14px; } #lic-time { margin-top: 1px; font-size: 14px; } #lic-dt { display: inline-block; text-align: right; transform-origin: right center; } @keyframes lic-refresh-pulse{ 0% {  transform: scale(1); }  40% {  transform: scale(1.55); }  100% {  transform: scale(1); } } .lic-refresh-pulse { animation: lic-refresh-pulse .9s cubic-bezier(.25,.46,.45,.94); } /* pull-to-refresh spinner â sibling of the card (outside the hologram); animates ONLY while pulling */.lic-refresh { position: absolute; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; height: 26px; opacity: 0; pointer-events: none; } .lic-spinner { position: relative; width: 26px; height: 26px; } .lic-refresh.spin .lic-spinner { animation: lic-spin 0.9s steps(12) infinite; } .lic-spinner span { position: absolute; left: calc(50% - 1.3px); top: 1px; width: 2.6px; height: 7px; border-radius: 2px; background: #c2c7cc; transform-origin: 1.3px 12px; } @keyframes lic-spin{ to {  transform: rotate(360deg); } } .lic-class-wrap { position: relative; width: 100%; } .lic-class { display: block; width: 100%; height: auto; } .lic-class-val { position: absolute; left: 4.8%; top: 55.5%; font-weight: 500; color: #edf0f1; font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif; font-size: min(4.2vw, 18px); line-height: 1; letter-spacing: .2px; pointer-events: none; } .lic-info { position: absolute; background: transparent; cursor: pointer; } .lic-body { position: relative; z-index: 1; background: #121212; will-change: transform; } .lic-lower { display: block; width: 100%; height: auto; } /* editable lower address block: swappable underlay photo + editable text */.lic-lower-wrap { position: relative; } .lic-addr-photo { position: absolute; left: 3.98%; top: 4.0%; width: 24%; height: 29.5%; object-fit: cover; object-position: 50% 0%; filter: brightness(.3); z-index: 1; } .lic-addr { position: absolute; left: 3.98%; top: 19.1%; transform: translateY(-50%); right: 4%; z-index: 2; } .lic-addr .lbl { color: #e3e3e5; font-weight: 400; font-size: min(3.8vw,16.3px); line-height: 1; } .lic-addr .lines { color: #fff; font-weight: 700; font-size: min(4.9vw,21px); line-height: 1.3; margin-top: 3px; letter-spacing: .2px; } .lic-back-hit { position: absolute; top: 58%; left: 0; width: 16%; height: 34%; background: transparent; cursor: pointer; z-index: 5; } .lic-menu-hit { position: absolute; top: 55%; right: 0; width: 16%; height: 36%; background: transparent; cursor: pointer; z-index: 11; } /* licence action sheet (kebab menu) â grey sheet + haze over the live screen */.lic-sheet { position: absolute; inset: 0; z-index: 100; } .lic-sheet[hidden] { display: none; } .lic-sheet-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .28s ease; } .lic-sheet-panel { position: absolute; left: 0; right: 0; bottom: -20px;  /* sits a little lower */ border-radius: 14px 14px 0 0; overflow: hidden; touch-action: none; transform: translateY(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); } .lic-sheet-panel img { display: block; width: 100%; height: auto; } .lic-sheet-close { position: absolute; top: 0; left: 0; width: 16%; height: 5%; background: transparent; cursor: pointer; } .lic-sheet-item { position: absolute; left: 0; width: 100%; height: 12%; background: transparent; cursor: pointer; } .lic-sheet-item:active { background: rgba(255,255,255,.06); } .lic-sheet.open .lic-sheet-scrim { opacity: 1; } .lic-sheet.open .lic-sheet-panel { transform: translateY(0); } /* Class info popup â centred card over a haze */.lic-classinfo { position: absolute; inset: 0; z-index: 110; } .lic-classinfo[hidden] { display: none; } .lic-ci-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .26s ease; } .lic-ci-card { position: absolute; left: 50%; top: 50%; width: 88%; transform: translate(-50%,-50%) scale(.92); opacity: 0; transition: transform .26s cubic-bezier(.22,1,.36,1), opacity .26s ease; } .lic-ci-card img { display: block; width: 100%; height: auto; border-radius: 14px; } .lic-ci-date { position: absolute; left: 5.5%; font-weight: 700; color: #f2f2f2; font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif; font-size: clamp(16px,5.4vw,24px); letter-spacing: .2px; pointer-events: none; } .lic-ci-close { position: absolute; left: 12%; width: 76%; top: 83%; height: 13%; background: transparent; cursor: pointer; } .lic-classinfo.open .lic-ci-scrim { opacity: 1; } .lic-classinfo.open .lic-ci-card { transform: translate(-50%,-50%) scale(1); opacity: 1; } /* ============================================================
+     NOTIFICATIONS â sticky top bar (Inbox/Starred/Archive) + list
+  ============================================================ *//* Fines and demerits â full-screen page with a back hotspot */.fines-wrap { position: relative; } .fines-back { position: absolute; top: 6%; left: 0; width: 16%; height: 7%; background: transparent; cursor: pointer; z-index: 5; } /* Venue sign in */#screen-venue2 { background: #000; } .venue-wrap { position: relative; } .venue-video { position: absolute; left: 0; top: 33%; width: 100%; height: 54%; object-fit: cover; background: #000; z-index: 0; } .venue-blend { position: relative; z-index: 1; mix-blend-mode: screen; } .venue-hit { position: absolute; background: transparent; cursor: pointer; z-index: 2; } #screen-svcdisaster .scroll { overflow: hidden; } /* Natural disasters view: not scrollable */#screen-notifications { background: #121212; } .ntf-scroll { background: #121212; } .ntf-bar { position: sticky; top: 0; z-index: 5; background: #121212; } .ntf-bar > img { display: block; width: 100%; height: auto; } .ntf-body { display: block; width: 100%; height: auto; } .ntf-bar button { position: absolute; background: transparent; cursor: pointer; } .ntf-back { top: 26%; left: 0; width: 16%; height: 34%; } .ntf-tab { top: 60%; height: 37%; width: 33.333%; } /* ============================================================
+     REGISTRATIONS page â live camera behind the scanner overlay
+  ============================================================ */#screen-registrations { background: #000; } .rego-topwrap { position: relative; } .rego-topwrap img { display: block; width: 100%; height: auto; } /* back-arrow hotspot over the top-left of the header */.rego-back { position: absolute; top: 18%; left: 0; width: 20%; height: 16%; z-index: 6; cursor: pointer; } /* camera band â live camera fills it, scanner UI drawn crisply on top */.rego-cam { position: relative; width: 100%; aspect-ratio: 1179 / 1257; background: #000; overflow: hidden; } .rego-cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .rego-ui { position: absolute; inset: 0; color: #cfeaf7; pointer-events: none; } /* Torch On pill */.rego-torch { position: absolute; left: 34%; width: 32%; top: 17.9%; height: 8%; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid #cfeaf7; border-radius: 999px; background: rgba(48,54,58,.55); backdrop-filter: blur(2px); font-size: 15px; font-weight: 600; letter-spacing: .2px; } .rego-torch svg { width: 16px; height: 18px; } /* corner-bracket viewfinder */.rego-frame { position: absolute; left: 11.7%; top: 26.3%; width: 76.2%; height: 45%; } .rego-frame .c { position: absolute; width: 24%; height: 20%; border: 3px solid #cfeaf7; } .rego-frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; } .rego-frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; } .rego-frame .bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; } .rego-frame .br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; } /* Scan button */.rego-scan { position: absolute; left: 12.2%; width: 75.5%; top: 71.6%; height: 11.5%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #cfeaf7; border-radius: 8px; background: rgba(48,54,58,.5); backdrop-filter: blur(2px); color: #eaf6fc; font-size: 17px; font-weight: 600; pointer-events: auto; cursor: pointer; } /* plate number input overlaying the bottom image box */.rego-bottom-wrap { position: relative; } .rego-plate-input { position: absolute; top: 24.1%; left: 4.07%; width: 91.77%; height: 30%; background: transparent; border: 0; outline: 0; color: #fff; font: 600 clamp(18px,4.9vw,26px)/1.1 system-ui,sans-serif; letter-spacing: .04em; text-align: left; padding: 0 44px 0 18px; box-sizing: border-box; pointer-events: auto; z-index: 7; } .rego-plate-input::placeholder { color: #6b7075; font-weight: 500; } .rego-plate-input:focus { outline: none; } .rego-plate-clear { position: absolute; top: 24.8%; right: 4.07%; width: 3.6%; height: 6.5%; background: transparent; border: 0; cursor: pointer; z-index: 8; padding: 0; display: flex; align-items: center; justify-content: center; } .rego-plate-clear::before, .rego-plate-clear::after { content: ""; position: absolute; width: 100%; height: 2px; background: #cfd4d8; top: 50%; } .rego-plate-clear::before { transform: rotate(45deg); } .rego-plate-clear::after { transform: rotate(-45deg); } /* generic placeholder block for assets not yet added */.placeholder { margin: 16px; border: 1.5px dashed #3a3f45; border-radius: 14px; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; color: var(--dim); padding: 26px 18px; } .placeholder b { color: var(--white); font-size: 15px; font-weight: 600; } .placeholder span { font-size: 12.5px; line-height: 1.4; max-width: 230px; } /* ============================================================
+   SECRET EDIT MENU
+   ============================================================ */#edit-modal-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; } #edit-modal-overlay.show { opacity: 1; visibility: visible; } #edit-modal { background: #1e1f22; border-radius: 16px; padding: 20px; width: 90%; max-width: 360px; color: #f2f2f2; font-size: 14px; } #edit-modal h2 { margin: 0 0 16px; font-size: 18px; font-weight: 600; } #edit-modal label { display: block; margin-top: 12px; font-size: 12px; color: #aeb7bc; } #edit-modal input, #edit-modal textarea { width: 100%; margin-top: 4px; padding: 8px; border-radius: 8px; border: 1px solid #3a3f45; background: #121212; color: #f2f2f2; font-size: 15px; font-family: inherit; } #edit-modal textarea { resize: vertical; min-height: 50px; } #edit-modal .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; } #edit-modal button { background: #d81f3f; border: 0; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; } #edit-modal button.cancel { background: #3a3f45; } /* ============================================================
+   KEY PROMPT (full‑screen overlay)
+============================================================ *//* Hide overlay immediately when a stored key exists (prevents flash) */html.has-stored-key #key-prompt-overlay { opacity: 0; visibility: hidden; } #key-prompt-overlay { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 1; visibility: visible; transition: opacity .3s ease, visibility .3s; } #key-prompt-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; } #key-prompt-box { background: #1e1f22; border-radius: 16px; padding: 24px; width: 90%; max-width: 320px; text-align: center; color: #f2f2f2; } #key-prompt-box h2 { margin: 0 0 16px; font-size: 18px; } #key-prompt-box input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #3a3f45; background: #121212; color: #f2f2f2; font-size: 16px; text-align: center; } #key-prompt-box button { margin-top: 16px; width: 100%; padding: 10px; background: #d81f3f; border: none; color: #fff; font-weight: 600; border-radius: 8px; cursor: pointer; } #key-generate-wrap { display: flex; align-items: center; justify-content: center; margin-top: 14px; } #key-generate-logo { position: relative; z-index: 10001; display: block; width: 64px; height: 64px; margin: 0; border-radius: 14px; cursor: pointer; border: 0; padding: 0; background: transparent; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; } #key-generate-logo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } #key-generate-logo:active { transform: scale(.96); } #key-error { color: #f44336; margin-top: 10px; font-size: 14px; min-height: 20px; } #key-generator-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.78); padding: 20px; } #key-generator-modal.hidden { display: none; } #key-generator-card { width: 90%; max-width: 320px; box-sizing: border-box; background: #1e1f22; color: #f2f2f2; border-radius: 16px; padding: 22px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.45); } #key-generator-card h3 { margin: 0 0 14px; font-size: 18px; } #admin-pin-input, #generated-key-output { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 8px; border: 1px solid #3a3f45; background: #121212; color: #f2f2f2; font-size: 16px; text-align: center; } #generated-key-output { display: none; margin-top: 10px; font-weight: 700; letter-spacing: .4px; } #key-generator-actions { display: flex; gap: 10px; margin-top: 14px; } #key-generator-actions button { flex: 1; padding: 11px; border: 0; border-radius: 8px; font-weight: 600; color: #fff; cursor: pointer; } #key-generator-cancel { background: #3a3f45; } #key-generator-generate { background: #d81f3f; } #key-generator-copy { display: none; width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 8px; background: #2b2d31; color: #fff; font-weight: 600; } #key-generator-status { min-height: 20px; margin-top: 10px; font-size: 14px; color: #cfd3d8; } #key-prompt-box .demo-note { color: #ffdb4d; font-size: 14px; } #app { overflow: clip; } #screen-splash { overflow: clip; background: #111; container-type: inline-size; transition: opacity .24s ease,transform .24s ease; } #screen-splash .login-img { position: absolute; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; pointer-events: none; } #pin-backdrop { position: absolute; inset: 18% 0 0; background: #111; } #pin-heading { position: absolute; top: 19.4%; left: 0; right: 0; margin: 0; text-align: center; font-size: 5cqw; line-height: 1.2; font-weight: 700; } #pin-entry { position: absolute; left: 17.7%; width: 64.6%; top: 23.85%; aspect-ratio: 4.54; z-index: 10; } #login-pin { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .01; font-size: 24px; border: 0; caret-color: transparent; z-index: 2; cursor: pointer; } #pin-dots { position: absolute; inset: 0; display: flex; justify-content: space-between; pointer-events: none; } #pin-dots span { height: 100%; aspect-ratio: 1; border-radius: 50%; background: #485054; border: 1px solid transparent; display: flex; align-items: center; justify-content: center; font-size: 7cqw; font-weight: 600; transition: background-color .16s ease,border-color .16s ease,transform .16s ease; } #pin-dots span.current { background: #111; border-color: #eee; } #pin-dots span.filled { animation: pin-digit-in .16s ease-out; } #pin-dots span.masked { font-size: 5cqw; } #pin-reset { position: absolute; top: 33.7%; left: 0; right: 0; text-align: center; color: #acd8e9; text-decoration: underline; font-size: 4cqw; cursor: pointer; } #pin-error { position: absolute; top: 39%; left: 5%; right: 5%; text-align: center; color: #ff8585; font-size: 14px; z-index: 11; } #pin-keypad { position: absolute; inset: auto 0 0; height: 36.2%; min-height: 240px; max-height: 370px; padding: 25px 5px max(45px,env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(4,1fr); gap: 6px; background: #191919; border-top: 1px solid #363636; border-radius: 32px 32px 0 0; transform: translateY(100%); opacity: 0; transition: transform .32s cubic-bezier(.2,.75,.25,1),opacity .2s ease; touch-action: manipulation; } #screen-splash.pin-ready #pin-keypad { transform: translateY(0); opacity: 1; } .pin-key { border-radius: 10px; background: #3e3e3e; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background-color .1s ease,transform .1s ease; } .pin-key .key-number { font-size: 5.5cqw; line-height: 1.05; font-weight: 400; } .pin-key .key-letters { font-size: 2.25cqw; letter-spacing: .22em; line-height: 1.5; min-height: 1.1em; padding-left: .22em; } .pin-key:active, .pin-key.pressed { background: #727272; transform: scale(.975); } .pin-key:focus-visible { outline: 2px solid #acd8e9; outline-offset: -3px; } .pin-key[data-key="0"] { grid-column: 2; } .pin-key[data-key="delete"] { background: transparent; font-size: 7cqw; grid-column: 3; } #pin-entry.pin-invalid { animation: pin-shake .34s ease-in-out; } #screen-splash.pin-leaving { opacity: 0; transform: scale(.99); pointer-events: none; } @keyframes pin-digit-in{ from {  transform: scale(.95); }  to {  transform: scale(1); } } @keyframes pin-shake{ 20%, 60% {  transform: translateX(-7px); }  40%, 80% {  transform: translateX(7px); } } @media (prefers-reduced-motion:reduce){ #screen-splash, #pin-keypad, #pin-dots span, .pin-key {  transition: none!important;  animation: none!important; }  #pin-entry.pin-invalid {  animation: none; } } .pin-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #edit-modal { max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; } .demo-settings-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #444; } .demo-settings-section h3 { font-size: 16px; margin: 0 0 8px; } .demo-settings-note { font-size: 12px; line-height: 1.5; color: #aeb7bc; margin: 6px 0; } #signature-pad { display: block; width: 100%; height: auto; aspect-ratio: 3; touch-action: none; background: #fff; border-radius: 8px; margin: 10px 0; cursor: crosshair; } #demo-settings-error { color: #ff9898; font-size: 13px; margin-top: 12px; } #edit-modal .actions { position: sticky; bottom: -20px; background: #1e1f22; padding: 12px 0; margin-top: 10px; } #demo-watermark { position: fixed; left: 50%; top: 50%; z-index: 30000; transform: translate(-50%,-50%) rotate(-25deg); color: rgba(255,219,77,.78); font: 700 clamp(23px,7vw,30px)/1.2 sans-serif; white-space: nowrap; pointer-events: none; user-select: none; } #pin-error { top: 32.3%; left: 6%; right: 6%; font-size: 4cqw; line-height: 1.25; font-weight: 700; color: #f5e4e8; opacity: 0; transition: opacity .18s ease; } #screen-splash.pin-has-error #pin-error { opacity: 1; } #screen-splash.pin-has-error #pin-reset { top: 38.1%; } #pin-reset { transition: top .2s ease; } #pin-keypad { visibility: hidden; transition: transform .32s cubic-bezier(.2,.75,.25,1),opacity .2s ease,visibility .32s; } #screen-splash.pin-ready #pin-keypad { visibility: visible; } 
+
+/* The demo drawing covers the signature baked into the lower image. */
+.lic-drawing-block {
+  position: absolute;
+  left: 21.9%;
+  top: 42.8%;
+  width: 56.1%;
+  height: 12.7%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lic-drawing-block canvas {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+.lic-drawing-label {
+  display: block;
+  flex: 0 0 16px;
+  width: 100%;
+  background: #fff;
+  color: #555;
+  font: 700 9px/16px sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
+.lic-drawing-block:focus-visible { outline: 3px solid #acd8e9; outline-offset: 3px; }
+.screen.lic-page-underlay { display: flex; pointer-events: none; }
+#screen-license.lic-page-entering { z-index: 50; }
+</style>
+        <link rel="stylesheet" href="access-ui.css?v=signature-warning-1">
+        <link rel="stylesheet" href="referrals.css?v=2">
+        <link rel="stylesheet" href="admin-design.css?v=2">
+        <link rel="stylesheet" href="admin-customers.css?v=1">
+        <link rel="stylesheet" href="customer-details.css?v=1">
+    <link rel="stylesheet" href="fines-ui.css?v=9">
+    <link rel="stylesheet" href="account-ui.css?v=3">
+    <link rel="stylesheet" href="app-privacy.css?v=3">
+    <link rel="stylesheet" href="login-ui.css?v=11">
+    <link rel="stylesheet" href="bottom-nav.css?v=original-icons-3">
+    <link rel="stylesheet" href="licence-refresh.css?v=7">
+        <link rel="stylesheet" href="security-settings.css?v=2">
+    <link rel="stylesheet" href="wallet-ownership.css?v=1">
+    <link rel="stylesheet" href="signature-halloween.css?v=christmas-1">
+    <link rel="stylesheet" href="access-halloween.css?v=christmas-1">
+    <link rel="preload" as="image" href="login%20page/login%20page.png" fetchpriority="high">
+    <style>
+      html.returning-login #key-prompt-overlay{transition:none}
+      html.returning-login #screen-splash #pin-keypad{visibility:visible;opacity:1;transform:none;transition:none}
+    </style>
+<link rel="stylesheet" href="/demo-label.css?v=4">
+<style>.rego-torch{pointer-events:auto;cursor:pointer;color:#cfeaf7}.rego-torch:disabled{opacity:.65;cursor:default}.qr-torch-control{position:absolute;top:44%;left:33.7%;width:32.6%;height:4.8%;z-index:7;border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.qr-torch-control:disabled{opacity:1;cursor:default}.qr-torch-control [data-torch-state]{position:absolute;left:69%;top:27%;width:27%;height:49%;display:flex;align-items:center;justify-content:flex-start;background:#343c40;color:#cfeaf7;font:600 clamp(11px,3.55vw,18px)/1 -apple-system,BlinkMacSystemFont,sans-serif}.qr-torch-control [hidden]{display:none!important}.qr-torch-control:focus-visible{outline:2px solid #cfeaf7;outline-offset:2px}</style>
+</head>
+    <body style="background-color:#121212">
+<!-- Startup opens directly; the persistent yellow DEMO label remains. -->
+
+
+        <div id="ios-top-edge" aria-hidden="true"></div>
+        <div id="app-privacy-cover" hidden aria-hidden="true">
+            <img src="app-switcher-cover.png" alt="" decoding="async">
+        </div>
+        <!-- ===== KEY PROMPT OVERLAY ===== -->
+        <div id="key-prompt-overlay" class="access-scene">
+            <div class="access-shell">
+                <header class="access-topline">
+                    <span class="access-brand">AccessHub <small>Christmas edition</small></span>
+                    <div class="entry-links"><button id="open-demo-admin" type="button" class="access-admin-link">Administrator</button><a class="create-own-link" href="https://accesshub-licensing.fejiofasj.workers.dev/servers">Create your own <span aria-hidden="true">↗</span></a><a href="faq.html">Help & FAQ</a></div>
+                </header>
+                <main id="key-prompt-box" aria-labelledby="access-login-heading">
+                    <div class="login-identity">
+                        <img src="licence-pic.svg" width="56" height="56" alt="AccessHub" decoding="async">
+                        <p class="access-eyebrow">LARPITHUB</p>
+                    </div>
+                    <h2 id="access-login-heading">Welcome back</h2>
+                    <p class="access-intro">Enter your access key to continue.</p>
+                    <label class="access-label" for="key-input">Access key</label>
+                    <div class="access-input-wrap">
+                        <input type="text" id="key-input" placeholder="Paste your access key" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="key-error invitation-help"/>
+                    </div>
+                    <p id="invitation-help">You’ll enter your PIN next.</p>
+                    <label class="access-label referral-login-label" for="login-referral-code">Referral code <span>(optional)</span></label>
+                    <div class="access-input-wrap"><input id="login-referral-code" type="text" maxlength="16" placeholder="REF-XXXXXXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="login-referral-help key-error"></div>
+                    <p id="login-referral-help">Have a friend’s code? They receive $5 AUD in referral credit when your new access key is activated.</p>
+                    <button id="key-submit" type="button">Continue <span aria-hidden="true">→</span></button>
+                    <div id="key-error" role="status" aria-live="polite"></div>
+                    <p class="simple-pin-hint">First time here? Your starting PIN is <strong>3377</strong>.</p>
+                </main>
+                <footer class="access-footer">
+                    <p>Each key can be activated once on this server.</p>
+                    <p id="login-server-name" class="access-privacy-note"></p>
+                    <p class="access-privacy-note">Activation records your IP, approximate region and browser/device type. Signed-in activity records visit counts, last-seen time and the current screen for access support.</p>
+                </footer>
+            </div>
+        </div>
+        <div id="key-generator-modal" class="hidden access-scene" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-heading">
+            <div class="access-art" aria-hidden="true">
+                <div class="access-orbit orbit-one"></div>
+                <div class="access-orbit orbit-two"></div>
+                <div class="access-orbit orbit-three"></div>
+                <div class="access-spark"></div>
+            </div>
+            <div id="key-generator-card">
+                <header class="admin-header">
+                    <div><p class="access-eyebrow">ACCESSHUB / ADMIN</p><h3 id="admin-heading">Your workspace</h3><p class="admin-subtitle">Find a customer. Check their activity. Manage their access.</p></div>
+                    <button id="key-generator-cancel" type="button" aria-label="Close admin">×</button>
+                </header>
+                <div id="admin-login-section">
+                    <div class="admin-login-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="14" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M11 14V9a5 5 0 0 1 10 0v5" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="20" r="1.5" fill="currentColor"/><path d="M16 21v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                    <label class="access-label" for="admin-pin-input">ADMIN PIN</label>
+                    <div class="access-input-wrap"><input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="Enter your admin PIN" autocomplete="off" aria-describedby="key-generator-status"/></div>
+                    <button id="admin-load" type="button">Open dashboard →</button>
+                </div>
+                <div id="key-generator-status" role="status" aria-live="polite"></div>
+                <section id="admin-dashboard" hidden aria-label="Access management">
+                    <div class="admin-metrics">
+                        <div><span>Recently active</span><strong id="admin-stat-online">0</strong></div>
+                        <div><span>Recorded visits</span><strong id="admin-stat-visits">0</strong></div>
+                        <div><span>Total reported paid (AUD)</span><strong id="admin-stat-customer-paid">$0.00</strong><small id="admin-customer-paid-count">0 submissions · all customers on this website · unverified</small></div>
+                        <div><span>Active profiles</span><strong id="admin-stat-active">0</strong></div>
+                        <div><span>Banned / revoked</span><strong id="admin-stat-blocked">0</strong></div>
+                        <div><span>Expired</span><strong id="admin-stat-expired">0</strong></div>
+                        <div><span>Keys redeemed</span><strong id="admin-stat-used">0</strong></div>
+                        <div class="admin-pending-metric"><span>Awaiting payment review</span><strong id="admin-stat-pending">$0.00</strong><small id="admin-pending-count">0 requests</small></div>
+                    </div>
+                    <div class="admin-toolbar"><div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                        <button id="admin-tab-users" type="button" role="tab" aria-selected="true" aria-controls="admin-panel-users" data-admin-tab="users">Users</button>
+                        <button id="admin-tab-customers" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-customers" tabindex="-1">Social &amp; payments</button>
+                        <button id="admin-tab-keys" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-keys" data-admin-tab="keys" tabindex="-1">Keys</button>
+                        <button id="admin-tab-withdrawals" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-withdrawals" tabindex="-1">Withdrawals</button>
+                        <button id="admin-tab-settings" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-settings" data-admin-tab="settings" tabindex="-1">Settings</button>
+                    </div><button id="admin-refresh" type="button">↻ Refresh</button></div>
+                    <form id="admin-search-form" class="admin-search"><label for="admin-search">Search your records</label><div><input id="admin-search" type="search" maxlength="64" placeholder="Social username, customer label, email, phone, key or device" autocomplete="off"><button type="submit">Search</button><button id="admin-clear-search" type="button">Clear</button></div><p class="admin-help">Searches all users, not just this page. Keys match key text, profile ID and customer label; withdrawals match referral codes.</p></form>
+                    <section id="admin-panel-customers" role="tabpanel" aria-labelledby="admin-tab-customers" hidden></section>
+                    <section id="admin-panel-users" role="tabpanel" aria-labelledby="admin-tab-users">
+                        <div class="admin-section-heading"><div><h4>Customers</h4><p class="admin-help">Activity is approximate: recently active means a visible-page check-in within 90 seconds. A new visit starts after 30 minutes away. Counts start with this update.</p></div><button type="button" id="admin-quick-create">＋ Create keys</button></div>
+                        <div class="admin-user-filters"><label for="admin-user-filter">Show<select id="admin-user-filter"><option value="all">All customers</option><option value="recent">Recently active</option><option value="active">Valid access</option><option value="blocked">Banned / revoked</option><option value="expired">Expired</option></select></label><label for="admin-user-sort">Sort by<select id="admin-user-sort"><option value="recent">Last seen</option><option value="newest">Newest activation</option><option value="visits">Most visits</option></select></label></div>
+                        <p id="admin-activity-status" class="admin-help" role="status">Activity updates every 30 seconds while this panel is visible. Refresh to update the result list.</p>
+                        <div id="admin-user-list" class="admin-record-grid"></div>
+                        <div class="admin-pagination"><button id="admin-prev" type="button">← Previous</button><span id="admin-page-label"></span><button id="admin-next" type="button">Next →</button></div>
+                    </section>
+                    <section id="admin-panel-keys" role="tabpanel" aria-labelledby="admin-tab-keys" hidden>
+                        <div class="admin-composer">
+                            <div><h4>Create keys</h4><p class="admin-help">One key, one activation on this server. Create up to 100 at once. The duration starts at first use.</p><p class="admin-help">Choose the text before the dash. Every key keeps its own random ending. Prefixes are shown in capitals.</p></div>
+                            <div id="key-generator-actions">
+                                <label for="admin-prefix-mode">Key names</label>
+                                <select id="admin-prefix-mode"><option value="shared">One prefix for the batch</option><option value="individual">Different prefix for each key</option></select>
+                                <div id="admin-shared-prefix-fields" class="admin-duration"><div><label for="admin-key-prefix">Prefix</label><input id="admin-key-prefix" type="text" value="DEMO" maxlength="32" pattern="[A-Za-z0-9_]{1,32}" autocomplete="off" spellcheck="false" required></div><div><label for="admin-key-count">How many?</label><input id="admin-key-count" type="number" min="1" max="100" step="1" value="1" required></div></div>
+                                <div id="admin-individual-prefix-fields" hidden><label for="admin-key-prefixes">One name / prefix per line</label><textarea id="admin-key-prefixes" rows="5" maxlength="3299" placeholder="ALEX&#10;SAM&#10;VIP" autocomplete="off" spellcheck="false" disabled></textarea></div>
+                                <p class="admin-help">Use 1–32 letters, numbers or underscores per prefix. Add no dash; it is inserted automatically.</p>
+                                <p id="admin-key-preview" class="admin-help">Example: DEMO-… · 1 key</p>
+                                <label for="admin-key-duration">Access duration</label>
+                                <div class="admin-duration"><input id="admin-key-duration" type="number" min="1" max="5256000" step="1" value="1" aria-label="Duration amount" disabled><select id="admin-key-unit" aria-label="Duration unit"><option value="0">No expiry</option><option value="1">Minutes</option><option value="60">Hours</option><option value="1440">Days</option></select></div>
+                                <button id="key-generator-generate" type="button">＋ Create keys</button>
+                                <div id="generated-key-output" aria-live="polite"></div><button id="key-generator-copy" type="button">Copy generated keys</button>
+                            </div>
+                        </div>
+                        <details id="admin-restore-section" class="admin-settings-card"><summary>Restore full codes for older keys</summary>
+                            <p class="admin-help">References cannot be decoded. If you saved the original keys, paste them here to match their existing records. This does not create keys, reactivate deleted access or change expiry.</p>
+                            <label for="admin-import-keys">Original keys — one per line, up to 50</label><textarea id="admin-import-keys" rows="5" maxlength="3000" placeholder="DEMO-…" autocomplete="off" spellcheck="false"></textarea>
+                            <button id="admin-import-submit" type="button">Match and show full keys</button>
+                        </details>
+                        <div class="admin-section-heading"><h4>All keys</h4><p class="admin-help">Available full codes are shown automatically. Older records need their original key to restore the display.</p></div>
+                        <div id="admin-key-list" class="admin-record-grid"></div>
+                        <div class="admin-pagination"><button id="admin-key-prev" type="button">← Previous</button><span id="admin-key-page-label"></span><button id="admin-key-next" type="button">Next →</button></div>
+                    </section>
+                    <section id="admin-panel-withdrawals" role="tabpanel" aria-labelledby="admin-tab-withdrawals" hidden>
+                        <div class="admin-section-heading"><h4>Withdrawal requests</h4><p class="admin-help">Pay separately using the saved PayID, then mark the request paid. These controls record the outcome; they do not send money.</p></div>
+                        <label for="admin-withdrawal-filter">Show requests</label><select id="admin-withdrawal-filter"><option value="pending">Pending review</option><option value="paid">Paid</option><option value="rejected">Rejected</option><option value="all">All requests</option></select>
+                        <div id="admin-withdrawal-list" class="admin-record-grid"></div>
+                        <div class="admin-pagination"><button id="admin-withdrawal-prev" type="button">← Previous</button><span id="admin-withdrawal-page-label"></span><button id="admin-withdrawal-next" type="button">Next →</button></div>
+                    </section>
+                    <section id="admin-panel-settings" role="tabpanel" aria-labelledby="admin-tab-settings" hidden>
+                        <div class="admin-settings-card"><h4>Moving domains</h4>
+                            <p class="admin-help">Show a white migration page to visitors. Activated users can copy a private code for a replacement key on your selected destination. Replacement users can continue normally.</p>
+                            <p id="admin-migration-state" role="status">Off</p>
+                            <button id="admin-migration-toggle" type="button" role="switch" aria-checked="false">Turn on migration mode</button>
+                            <p class="admin-help">Set up your bot before switching on. Turning off restores the normal website; existing claims stay recorded.</p>
+                            <h4>Replacement destination</h4>
+                            <p class="admin-help">Deploy this website on the new Worker first. Copy its connection token below, then paste the new URL and token here on the old Worker.</p>
+                            <label for="admin-migration-url">New Worker URL</label><input id="admin-migration-url" type="url" placeholder="https://new-site.account.workers.dev" autocomplete="off">
+                            <label for="admin-migration-connection">New Worker's connection token</label><input id="admin-migration-connection" type="password" autocomplete="off" placeholder="Paste the token from the new Worker">
+                            <button id="admin-migration-save-destination" type="button">Check connection &amp; save</button>
+                            <button id="admin-migration-local" type="button">Use this website instead</button>
+                            <p id="admin-migration-destination" class="admin-help"></p>
+                            <h4>Receive users on this Worker</h4>
+                            <p class="admin-help">On a new Worker, create this token and copy it to the old Worker's destination settings. Keep it private. Replacing it disconnects old tokens.</p>
+                            <button id="admin-migration-receive-token" type="button">Create / replace connection token</button>
+                            <code id="admin-migration-receive-secret" hidden style="overflow-wrap:anywhere;user-select:text"></code>
+                            <button id="admin-migration-copy-receive" type="button" hidden>Copy connection token</button>
+                            <h4>Bot API</h4><p id="admin-migration-api" class="admin-help">POST /api/migration/redeem</p>
+                            <button id="admin-migration-token" type="button">Create / replace bot API token</button>
+                            <p class="admin-help">A new token immediately replaces the old one. Copy it into your bot's private environment settings.</p>
+                            <code id="admin-migration-secret" hidden style="display:block;overflow-wrap:anywhere;user-select:text"></code>
+                            <button id="admin-migration-copy" type="button" hidden>Copy bot token</button>
+                        </div>
+                        <div class="admin-settings-card"><h4>Discord activity logs</h4><p id="admin-log-status" class="admin-help">Loading log status…</p><p class="admin-help">Key activations, referral rewards and withdrawal activity include the server name and profile ID. Keys are masked. Payments are completed separately.</p></div>
+                        <div class="admin-settings-card"><h4>Welcome screen</h4>
+                            <label><input id="admin-welcome-enabled" type="checkbox"> Show after each login</label>
+                            <label for="admin-welcome-title">Heading</label><input id="admin-welcome-title" maxlength="100" value="Welcome" required>
+                            <label for="admin-welcome-message">Message</label><textarea id="admin-welcome-message" rows="5" maxlength="2000" placeholder="What should customers see when they arrive?"></textarea>
+                            <p class="admin-help">Customers see this message before their contact form. They choose Continue to enter. Plain text only.</p>
+                            <button id="admin-save-welcome" type="button">Save welcome screen</button>
+                        </div>
+                        <div class="admin-settings-card"><h4>Signature warning</h4>
+                            <label for="admin-signature-warning">Message shown before opening signature settings</label>
+                            <textarea id="admin-signature-warning" rows="5" maxlength="1000" placeholder="Enter your warning message" aria-describedby="admin-signature-warning-help"></textarea>
+                            <p id="admin-signature-warning-help" class="admin-help">Shown after the repeated taps, before the editor opens. Users must accept each time. Plain text, up to 1000 characters. Leave blank to turn it off.</p>
+                            <button id="admin-save-signature-warning" type="button">Save warning</button>
+                        </div>
+                        <div class="admin-settings-card"><h4>Redemption limit</h4><p id="admin-key-counts"></p>
+                            <label for="admin-key-limit">Maximum redeemed keys</label><input id="admin-key-limit" type="number" min="0" max="1000000" step="1" placeholder="Unlimited">
+                            <p class="admin-help">Blank means unlimited. Set 0 to pause new activations. Existing activations count; deleting, banning or expiring a key does not free a slot.</p>
+                            <button id="admin-save-limit" type="button">Save limit</button>
+                        </div>
+                        <div class="admin-settings-card"><h4>About these records</h4><p class="admin-help">Each record belongs to one key activation on this server, not a verified person. Keys cannot be used again on another browser. IP and approximate region are recorded at activation and cleared after 30 days.</p><p class="admin-help">Deleting a key or banning its record blocks that activation. Open pages check within 15 seconds or when they return to view. Private app files require valid access. Visit totals begin with the activity update; they are approximate sessions, not a verified count of people.</p></div>
+                    </section>
+                </section>
+            </div>
+        </div>
+        <dialog id="referral-dialog" aria-labelledby="referral-title">
+            <header class="referral-header"><div><span class="referral-eyebrow">YOUR REFERRALS</span><h2 id="referral-title">Rewards &amp; withdrawals</h2></div><button id="referral-close" type="button" aria-label="Close referrals">×</button></header>
+            <p id="referral-status" role="status" aria-live="polite"></p>
+            <p id="referral-profile" class="referral-help"></p>
+            <button id="referral-retry" type="button" hidden>Try again</button>
+            <div id="referral-content" hidden>
+                <p class="referral-label">Your referral code</p><div class="referral-code-row"><code id="referral-code"></code><button id="referral-copy" type="button">Copy</button></div>
+                <p class="referral-help">Share this code with a friend. When they enter it while activating a new access key, $5 AUD is added to your balance. One reward per new key.</p>
+                <p id="referral-earned" class="referral-help"></p>
+                <div class="referral-balance"><span>Available to withdraw · AUD</span><strong id="referral-available">$0.00</strong><div><span>Total credited <b id="referral-total"></b></span><span>Pending <b id="referral-pending"></b></span><span>Paid <b id="referral-paid"></b></span></div></div>
+                <form id="referral-payid-form"><h3>Your PayID</h3><label for="referral-payid-type">PayID type</label><select id="referral-payid-type"><option value="email">Email address</option><option value="mobile">Australian mobile number</option></select><label for="referral-payid">PayID</label><input id="referral-payid" type="email" maxlength="254" required autocomplete="off" placeholder="you@example.com"><p class="referral-help">Enter a PayID already registered with your bank. It is shared with the administrator to process your withdrawal.</p><button type="submit">Save PayID</button></form>
+                <form id="referral-withdraw-form"><h3>Withdraw funds</h3><label for="referral-amount">Amount (AUD)</label><input id="referral-amount" type="text" inputmode="decimal" placeholder="0.00" required autocomplete="off"><p id="referral-withdraw-help" class="referral-help">Requests are reviewed and paid manually by the administrator.</p><button id="referral-withdraw" type="submit">Request withdrawal</button></form>
+                <h3>Recent requests</h3><div id="referral-history"></div>
+            </div>
+        </dialog>
+        <dialog id="signature-warning-dialog" aria-labelledby="signature-warning-title" aria-describedby="signature-warning-message">
+            <h2 id="signature-warning-title" tabindex="-1">Before you continue</h2>
+            <p id="signature-warning-message" role="status" aria-live="polite"></p>
+            <div class="signature-warning-actions">
+                <button id="signature-warning-cancel" type="button">Cancel</button>
+                <button id="signature-warning-retry" type="button" hidden>Try again</button>
+                <button id="signature-warning-accept" type="button" disabled>I accept</button>
+            </div>
+        </dialog>
+        <div id="app">
+            <!-- ============ SPLASH ============ -->
+            <section id="screen-splash" class="screen active">
+                <img class="login-img" src="login%20page/login%20page.png" fetchpriority="high" loading="eager" alt="Log in with PIN"/>
+                <div id="pin-backdrop"></div>
+                <h1 id="pin-heading">Log in with PIN</h1>
+                <div id="pin-entry">
+                    <label class="pin-accessible" for="login-pin">Enter four-digit PIN</label><input id="login-pin" type="password" inputmode="none" maxlength="4" autocomplete="off" aria-describedby="pin-error">
+                    <div id="pin-dots" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <a id="pin-reset" href="https://login.service.nsw.gov.au/u/login" target="_blank" rel="noopener noreferrer">Reset PIN with email and password</a>
+                <div id="pin-error" role="status" aria-live="polite"></div>
+                <div id="login-progress" role="status" hidden><span></span><span></span><span></span><span class="pin-accessible">Logging in</span></div>
+                <button id="passkey-login" type="button" aria-describedby="passkey-message" hidden><img src="images/face-id.svg" width="24" height="24" alt="" aria-hidden="true"><span id="passkey-login-label">Use Face ID</span></button>
+                <p id="passkey-message" role="status" aria-live="polite"></p>
+                <div id="pin-keypad" role="group" aria-label="PIN keypad">
+                    <button class="pin-key" type="button" data-key="1" aria-label="1"><span class="key-number">1</span><span class="key-letters"></span></button><button class="pin-key" type="button" data-key="2" aria-label="2"><span class="key-number">2</span><span class="key-letters">ABC</span></button><button class="pin-key" type="button" data-key="3" aria-label="3"><span class="key-number">3</span><span class="key-letters">DEF</span></button><button class="pin-key" type="button" data-key="4" aria-label="4"><span class="key-number">4</span><span class="key-letters">GHI</span></button><button class="pin-key" type="button" data-key="5" aria-label="5"><span class="key-number">5</span><span class="key-letters">JKL</span></button><button class="pin-key" type="button" data-key="6" aria-label="6"><span class="key-number">6</span><span class="key-letters">MNO</span></button><button class="pin-key" type="button" data-key="7" aria-label="7"><span class="key-number">7</span><span class="key-letters">PQRS</span></button><button class="pin-key" type="button" data-key="8" aria-label="8"><span class="key-number">8</span><span class="key-letters">TUV</span></button><button class="pin-key" type="button" data-key="9" aria-label="9"><span class="key-number">9</span><span class="key-letters">WXYZ</span></button><button class="pin-key" type="button" data-key="0" aria-label="0"><span class="key-number">0</span></button><button class="pin-key" data-key="delete" type="button" aria-label="Delete last digit">⌫</button>
+                </div>
+            </section>
+            <!-- ============ FACE ID (Dynamic Island overlay, sits over login) ============ -->
+            <div id="faceid-di" aria-hidden="true">
+                <div class="di-glyph">
+                    <div class="di-face scanning" id="diFace">
+                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 30 V18 A6 6 0 0 1 18 12 H30"/>
+                            <path d="M70 12 H82 A6 6 0 0 1 88 18 V30"/>
+                            <path d="M88 70 V82 A6 6 0 0 1 82 88 H70"/>
+                            <path d="M30 88 H18 A6 6 0 0 1 12 82 V70"/>
+                            <path d="M35 40 V46"/>
+                            <path d="M65 40 V46"/>
+                            <path d="M50 40 V56 H44"/>
+                            <path d="M36 66 C42 72 58 72 64 66"/>
+                        </svg>
+                    </div>
+                    <div class="di-check" id="diCheck">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 L9 17 l-5 -5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="di-text" id="diText">Face ID</div>
+            </div>
+            <!-- ============ HOME ============ -->
+            <section id="screen-home" class="screen">
+                <header class="topbar">
+                    <img loading="lazy" decoding="async" src="_generated/topbar.png" alt="Service NSW"/>
+                    <button class="hit hit-bell" aria-label="Notifications" data-action="notifications"></button>
+                    <button class="hit hit-profile" aria-label="Profile" data-action="account"></button>
+                </header>
+                <div class="scroll home-scroll">
+                    <!-- carousel 1: Favourites (editable external file) â dark area -->
+                    <iframe class="fav-frame" src="Home%20page/favourites-carousel.html?v=5" scrolling="no" title="Favourites"></iframe>
+                    <!-- lighter panel: Featured + Services (matches #22272b in the screenshot) -->
+                    <div class="lower-panel">
+                        <!-- carousel 2: Featured -->
+                        <div class="section-title" style="position:relative; top:10px;">Featured</div>
+                        <div class="featured-scroll">
+                            <div class="featured-inner">
+                                <img loading="lazy" decoding="async" src="_generated/featured-cards.png" alt="Featured"/>
+                                <button class="featured-hit" style="left:1.6%;width:14.8%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                                <button class="featured-hit" style="left:17.9%;width:14.8%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                                <button class="featured-hit" style="left:34.5%;width:14.8%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                                <button class="featured-hit" style="left:50.8%;width:14.8%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                                <button class="featured-hit" style="left:67.4%;width:14.8%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                                <button class="featured-hit" style="left:83.7%;width:14.8%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                            </div>
+                        </div>
+                        <!-- Services list + Help & Support (image slices; rows reorderable via Reorder) -->
+                        <div class="hotspot-wrap" id="homeServices"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- ============ SERVICES ============ -->
+            <section id="screen-services" class="screen">
+                <div class="scroll" style="padding-bottom:var(--nav-h)">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="services%20page/services%20page.png" alt="Services"/>
+                        <button class="venue-hit" style="top:5.3%;left:33%;width:28%;height:2.5%" data-action="go" data-target="svcdisaster"></button>
+                        <button class="venue-hit" style="top:8.2%;left:2%;width:96%;height:90%" data-action="link" data-url="https://www.service.nsw.gov.au/"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-svcdisaster" class="screen">
+                <div class="scroll" style="padding-bottom:var(--nav-h)">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="services%20page/IMG_9207.jpg" alt="Natural disasters"/>
+                        <button class="venue-hit" style="top:13.8%;left:2%;width:25%;height:6%" data-action="go" data-target="services"></button>
+                    </div>
+                </div>
+            </section>
+            <!-- ============ WALLET ============ -->
+            <section id="screen-wallet" class="screen">
+                <div class="scroll" style="padding-bottom:var(--nav-h)">
+                    <div class="hotspot-wrap" id="walletWrap">
+                        <img loading="lazy" decoding="async" class="block" src="wallet%20page/wallet%20page.png" alt="Wallet"/>
+                        <div class="wallet-expiry" id="walletExpiry"></div>
+                        <!-- tap the Provisional Driver Licence card -> licence page -->
+                        <button class="hotspot" style="top:26%;height:25%;left:8%;width:84%" data-action="license"></button>
+                    </div>
+                </div>
+            </section>
+            <!-- ============ LICENSE ============ -->
+            <section id="screen-license" class="screen">
+                <div class="lic-topwrap">
+                    <img loading="lazy" decoding="async" class="lic-top" src="license%20page/license%20top%20bar.png" alt="Provisional Driver Licence"/>
+                    <button class="lic-back-hit" data-action="back" aria-label="Back"></button>
+                    <button class="lic-menu-hit" data-action="openSheet" aria-label="Menu"></button>
+                </div>
+                <div class="scroll">
+                    <div class="lic-stage">
+                        <div class="lic-refresh" id="licRefresh">
+                            <div class="lic-spinner">
+                                <span style="transform:rotate(0deg);opacity:0.12"></span><span style="transform:rotate(30deg);opacity:0.2"></span><span style="transform:rotate(60deg);opacity:0.28"></span><span style="transform:rotate(90deg);opacity:0.36"></span><span style="transform:rotate(120deg);opacity:0.44"></span><span style="transform:rotate(150deg);opacity:0.52"></span><span style="transform:rotate(180deg);opacity:0.6"></span><span style="transform:rotate(210deg);opacity:0.68"></span><span style="transform:rotate(240deg);opacity:0.76"></span><span style="transform:rotate(270deg);opacity:0.84"></span><span style="transform:rotate(300deg);opacity:0.92"></span><span style="transform:rotate(330deg);opacity:1.0"></span>
+                            </div>
+                        </div>
+                        <div class="lic-body" id="licBody">
+                            <div class="lic-video-wrap">
+                                <!-- layered licence card: background / hologram (masked to the waratah
+                 cutout, moves with the phone) / red bar / waratah / photo / text -->
+                                <div class="lic-card" id="licCard">
+                                    <img loading="lazy" decoding="async" class="lic-photo lic-photo-img" src="images/licence-pic.svg" alt=""/>
+                                    <div class="lic-holo">
+                                        <canvas id="licHoloGL"></canvas>
+                                    </div>
+                                    <img loading="lazy" decoding="async" class="lic-redbar" src="license%20page/layers/redbar.png" alt=""/>
+                                    <div class="lic-nsw">
+                                        <video src="license%20page/licence.mp4" preload="none" loop muted playsinline></video>
+                                    </div>
+                                    <div class="lic-name" id="licName">Alex Morgan (SAMPLE)</div>
+                                    <div class="lic-div" style="top:48.2%"></div>
+                                    <div class="lic-lbl" style="top:54.0%">Licence number</div>
+                                    <div class="lic-val" id="licNumber" style="top:57.6%">DEMO-482913</div>
+                                    <div class="lic-lbl" style="top:65.3%">Expiry</div>
+                                    <div class="lic-val" id="licExpiryVal" style="top:69.4%">30 Jan 2030</div>
+                                    <div class="lic-div" style="top:84.4%"></div>
+                                    <div class="lic-lbl" style="top:89.7%">Date of birth</div>
+                                    <div class="lic-val sm" id="licDob" style="top:93.8%">16 Apr 2008</div>
+                                </div>
+                                <div class="lic-qr-wrap">
+                                    <img loading="lazy" decoding="async" class="lic-qr" id="licQR" src="license%20page/qr1.png" alt="Demo QR code, not valid ID"/>
+                                    <div class="lic-qr-demo-label"><span></span></div>
+                                </div>
+                                <div class="lic-refreshed" id="lic-refreshed">
+                                    <p class="label">Refreshed</p>
+                                    <div id="lic-dt">
+                                        <p id="lic-date"></p>
+                                        <p id="lic-time"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lic-class-wrap">
+                                <img loading="lazy" decoding="async" class="lic-class" src="license%20page/class.png?v=3" alt="Class"/>
+                                <div class="lic-class-val">C P2</div>
+                                <button class="lic-info" style="left:0;width:48.5%;top:0;height:100%" data-action="openClassInfo" aria-label="Class info"></button>
+                                <button class="lic-info" style="left:51.5%;width:48.5%;top:0;height:100%" data-action="openCondInfo" aria-label="Conditions info"></button>
+                            </div>
+                            <div class="lic-lower-wrap">
+                                <img loading="lazy" decoding="async" class="lic-lower" src="license%20page/licence-lower.png" alt=""/>
+                                <button type="button" class="lic-drawing-block" id="lic-drawing-edit" aria-label="Edit demo drawing">
+                                    <canvas id="lic-drawing-preview" width="900" height="245" aria-hidden="true"></canvas>
+                                    <span class="lic-drawing-label"></span>
+                                </button>
+                                <img loading="lazy" decoding="async" class="lic-addr-photo lic-photo-img" src="images/licence-pic.svg" alt=""/>
+                                <div class="lic-addr">
+                                    <div class="lbl">Address</div>
+                                    <div class="lines" id="licAddr">74 COOGEE BAY RD,<br>COOGEE NSW 2034
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Class info popup: centred card + haze over the live licence -->
+                <div class="lic-classinfo" id="licClassInfo" hidden>
+                    <div class="lic-ci-scrim" data-action="closeClassInfo"></div>
+                    <div class="lic-ci-card">
+                        <img loading="lazy" decoding="async" src="_generated/lic-classinfo.png?v=2" alt="More about your licence"/>
+                        <div class="lic-ci-date" id="licClassDate" style="top:62.8%"></div>
+                        <button class="lic-ci-close" data-action="closeClassInfo" aria-label="Close"></button>
+                    </div>
+                </div>
+                <!-- Conditions info popup: centred card + haze over the live licence -->
+                <div class="lic-classinfo" id="licCondInfo" hidden>
+                    <div class="lic-ci-scrim" data-action="closeCondInfo"></div>
+                    <div class="lic-ci-card">
+                        <img loading="lazy" decoding="async" src="_generated/lic-condinfo.png?v=2" alt="Conditions"/>
+                        <div class="lic-ci-date" id="licCondDate" style="top:70.5%"></div>
+                        <button class="lic-ci-close" data-action="closeCondInfo" aria-label="Close"></button>
+                    </div>
+                </div>
+                <!-- kebab action sheet: grey sheet + haze over the live licence -->
+                <div class="lic-sheet" id="licSheet" hidden>
+                    <div class="lic-sheet-scrim" data-action="closeSheet"></div>
+                    <div class="lic-sheet-panel">
+                        <img loading="eager" decoding="async" width="1179" height="1444" src="_generated/lic-sheet.png" alt="Licence menu"/>
+                        <button class="lic-sheet-close" data-action="closeSheet" aria-label="Close"></button>
+                        <button class="lic-sheet-item" style="top:9.8%" data-action="link" data-url="https://www.service.nsw.gov.au/transaction/renew-or-upgrade-a-nsw-driver-licence" aria-label="Renew"></button>
+                        <button class="lic-sheet-item" style="top:21.8%" data-action="link" data-url="https://login.service.nsw.gov.au/login?state=hKFo2SBLbk1yaTE2dnlKVVdVZGthWEg4V3FvVmo1LXVrdFJjNqFupWxvZ2luo3RpZNkga0FVQ1ljampoWDI4Rkg1OWZCaW9XRjRIMkw2aVdZRG2jY2lk2SB5eU9BTmlpSGduYW5rU2drbmZ1ZFh3eUFtUmJUV2xiWg&client=yyOANiiHgnankSgknfudXwyAmRbTWlbZ&protocol=oauth2&response_type=code&scope=offline_access%20openid%20profile%20email%20enroll%20read%3Aauthenticators%20remove%3Aauthenticators&audience=https%3A%2F%2Fapi.g.service.nsw.gov.au&redirect_uri=https%3A%2F%2Fapi.g.service.nsw.gov.au%2Fv1%2Fidentity%2Foauth%2Fcallback&nonce=g3Imq6T7BybaUegIm1YGuF5QzOXrGp4P21-A9VKb4Zo&code_challenge=1J9LJ_b7A8fLe6I7tDvrnhQbr-U2XtHpBvJ90jbd-KA&code_challenge_method=S256&request_client_id=22czggvJkiGtZHwXWiHXyrO82TOCjlbi" aria-label="Change address"></button>
+                        <button class="lic-sheet-item" style="top:33.7%" data-action="go" data-target="venue1" aria-label="Sign in to a venue"></button>
+                        <button class="lic-sheet-item" style="top:45.3%" type="button" data-action="refreshLicence" aria-label="Refresh licence details"></button>
+                        <button class="lic-sheet-item" style="top:57.4%" data-action="go" data-target="siri" aria-label="Add to Siri"></button>
+                        <button class="lic-sheet-item" style="top:69.2%" data-action="go" data-target="about" aria-label="About"></button>
+                        <button class="lic-sheet-item" style="top:81.0%" data-action="go" data-target="feedback" aria-label="Give feedback"></button>
+                    </div>
+                </div>
+            </section>
+            <!-- ============ NOTIFICATIONS (Inbox / Starred / Archive) ============ -->
+            <section id="screen-notifications" class="screen">
+                <div class="scroll ntf-scroll">
+                    <div class="ntf-bar">
+                        <img loading="lazy" decoding="async" id="ntfTop" src="_generated/ntf-top-inbox.png" alt="Notifications"/>
+                        <button class="ntf-back" data-action="back" aria-label="Back"></button>
+                        <button class="ntf-tab" data-tab="inbox" style="left:0" aria-label="Inbox"></button>
+                        <button class="ntf-tab" data-tab="starred" style="left:33.333%" aria-label="Starred"></button>
+                        <button class="ntf-tab" data-tab="archive" style="left:66.666%" aria-label="Archive"></button>
+                    </div>
+                    <img loading="lazy" decoding="async" id="ntfBody" class="ntf-body" src="_generated/ntf-inbox.png" alt=""/>
+                </div>
+            </section>
+            <!-- ============ FINES AND DEMERITS ============ -->
+            <section id="screen-fines" class="screen">
+                <header class="fd-header-image">
+                    <img loading="lazy" decoding="async" id="fd-header-shot" src="fines-screenshots/fines.png" width="1179" height="2416" alt="Fines and demerits">
+                    <button class="fd-back" data-action="back" aria-label="Back"></button>
+                    <div class="fd-tabs" role="tablist" aria-label="Fines and demerits">
+                        <button id="fd-tab-fines" role="tab" aria-label="Fines" aria-selected="true" aria-controls="fd-shot-panel" tabindex="0" data-view="fines"></button>
+                        <button id="fd-tab-demerits" role="tab" aria-label="Demerits" aria-selected="false" aria-controls="fd-terms" tabindex="-1" data-view="demerits"></button>
+                    </div>
+                </header>
+                <div class="fd-scroll scroll" id="fd-shot-panel" role="tabpanel" aria-labelledby="fd-tab-fines">
+                    <div class="fd-fines-layout" id="fd-fines-layout">
+                        <div class="fd-empty-area">
+                            <div class="fd-slice fd-fines-message"><img loading="lazy" decoding="async" src="fines-screenshots/fines.png" width="1179" height="2416" alt="You don't have any vehicle-related fines."></div>
+                        </div>
+                        <div class="fd-slice fd-fines-info"><img loading="lazy" decoding="async" src="fines-screenshots/fines.png" width="1179" height="2416" alt="Can't see an overdue fine?"></div>
+                        <div class="fd-search-footer"><div class="fd-slice fd-fines-search"><img loading="lazy" decoding="async" src="fines-screenshots/fines.png" width="1179" height="2416" alt="Search penalty notice number."></div></div>
+                    </div>
+                    <div class="fd-demerits-layout" id="fd-demerits-layout" hidden>
+                        <div class="fd-slice fd-demerits-content"><img loading="lazy" decoding="async" src="fines-screenshots/demerits-2026-08-24.png" width="1014" height="2059" alt="Demo demerit points summary: 3 demerits out of 7. Car - Unrestricted, total 3. Last offence recorded 24 August 2026. Only offences with active demerit points from the last 3 years and 4 months are shown."></div>
+                    </div>
+                </div>
+                <section id="fd-terms" role="tabpanel" aria-labelledby="fd-tab-demerits" hidden>
+                    <div class="fd-terms-scroll" tabindex="0" aria-label="Scroll terms and conditions">
+                        <div class="fd-terms-body">
+                            <div class="fd-terms-image">
+                            <img loading="lazy" decoding="async" src="fines-screenshots/terms-combined.png?v=1" width="858" height="1833" alt="Terms and Conditions: all seven sections from the recording, from These Terms Apply through Jurisdiction.">
+                                <a class="fd-terms-link fd-link-use" href="https://www.service.nsw.gov.au/terms-of-use" target="_blank" rel="noopener noreferrer" aria-label="Terms of use — Service NSW (opens in a new tab)"></a>
+                                <a class="fd-terms-link fd-link-copyright" href="https://www.service.nsw.gov.au/copyright-and-disclaimer" target="_blank" rel="noopener noreferrer" aria-label="Copyright statement — Service NSW (opens in a new tab)"></a>
+                                <a class="fd-terms-link fd-link-privacy" href="https://www.service.nsw.gov.au/privacy-statement" target="_blank" rel="noopener noreferrer" aria-label="Privacy statement — Service NSW (opens in a new tab)"></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fd-terms-footer">
+                        <img loading="lazy" decoding="async" src="fines-screenshots/terms-end.png" alt="" aria-hidden="true">
+                        <button id="fd-terms-accept" aria-label="I accept"></button>
+                    </div>
+                </section>
+                <p class="fd-demo" aria-label="Demo preview, not a live official record"></p>
+            </section>
+            <!-- ============ REGISTRATIONS (plate scanner, live camera) ============ -->
+            <section id="screen-registrations" class="screen">
+                <div class="scroll">
+                    <div class="rego-topwrap">
+                        <img loading="lazy" decoding="async" src="_generated/rego-top.png" alt="Registrations"/>
+                        <button class="rego-back" data-action="back" aria-label="Back"></button>
+                        <button class="venue-hit" style="top:18%;right:0;width:16%;height:16%" data-action="openVenueSheet"></button>
+                        <button class="venue-hit" style="top:44%;left:50%;width:50%;height:20%" data-action="go" data-target="myrego"></button>
+                    </div>
+                    <!-- live camera fills this band; scanner UI drawn on top -->
+                    <div class="rego-cam">
+                        <video id="regoVideo" autoplay playsinline muted></video>
+                        <div class="rego-ui">
+                            <button class="rego-torch" id="regoTorch" type="button" aria-pressed="false" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 2h12l-2 6H8L6 2z"/>
+                                    <path d="M8 8h8v3l-1.5 2v9h-5v-9L8 11V8z"/>
+                                </svg>
+                                Torch On
+                            </button>
+                            <div class="rego-frame">
+                                <span class="c tl"></span><span class="c tr"></span>
+                                <span class="c bl"></span><span class="c br"></span>
+                            </div>
+                            <div class="rego-scan">Scan</div>
+                        </div>
+                    </div>
+                    <div class="rego-bottom-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="_generated/rego-bottom.png" alt="Enter plate number"/>
+                        <input id="regoPlate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="" aria-label="Enter plate number" class="rego-plate-input"/>
+                        <button id="regoPlateClear" type="button" aria-label="Clear plate number" class="rego-plate-clear" hidden></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-myrego" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/registrations/IMG_9210.jpg" alt="My registrations"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="registrations"></button>
+                        <button class="venue-hit" style="top:6%;right:0;width:16%;height:5%" data-action="openVenueSheet"></button>
+                        <button class="venue-hit" style="top:12%;left:0;width:50%;height:6%" data-action="go" data-target="registrations"></button>
+                        <button class="venue-hit" style="top:calc(90% - 10px);left:60%;width:36%;height:5%" data-action="go" data-target="addrego"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-addrego" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/registrations/IMG_9211.jpg" alt="Add a registration"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="myrego"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-siri" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="license%20page/IMG_C4B739D4A877-1.jpeg" alt="Add to Siri"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="license"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-about" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="license%20page/IMG_96DFC4BAD7E0-1.jpeg" alt="About"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="license"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-feedback" class="screen">
+                <header class="lic-topbar">
+                    <div class="row">
+                        <button class="lic-back" data-action="license" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg></button>
+                        <div class="lic-title">Give feedback</div>
+                    </div>
+                </header>
+                <div class="scroll lic-scroll" style="padding:90px 24px;color:#aeb7bc;font-size:15px;line-height:1.5">
+                    Tell us what you think. Your feedback helps improve the app.
+                    <textarea style="margin-top:16px;width:100%;height:160px;background:#1a1d20;border:1px solid #2b3034;border-radius:10px;color:#f2f2f2;padding:12px;font:inherit" placeholder="Your feedbackâ¦"></textarea>
+                </div>
+            </section>
+            <section id="screen-favmanage" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/IMG_9227.jpg" alt="Manage favourites"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="home"></button>
+                        <button class="venue-hit" style="top:79.5%;left:4%;width:92%;height:5.5%" data-action="go" data-target="home"></button>
+                        <button class="venue-hit" style="top:87.5%;left:4%;width:92%;height:5.5%" data-action="go" data-target="home"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-voucher1" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/vouchers/IMG_A165BDA486F0-1.jpeg" alt="Vouchers"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="home"></button>
+                        <button class="venue-hit" style="top:4%;right:0;width:18%;height:5%" data-action="go" data-target="voucherhelp"></button>
+                        <button class="venue-hit" style="top:11%;left:50%;width:50%;height:6%" data-action="go" data-target="voucher2"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-voucher2" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/vouchers/IMG_A165BDA486F0-2.jpeg" alt="Browse vouchers"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="voucher1"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-voucherhelp" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/vouchers/IMG_9FD8214C13BB-1.jpeg" alt="Vouchers help"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="voucher1"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-qrcheck" class="screen" style="background:#000">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <button id="qrTorch" type="button" class="qr-torch-control" aria-label="Torch unavailable" aria-pressed="false" disabled><span data-torch-state hidden>Off</span></button>
+                        <video id="qrVideo" class="venue-video" style="top:14%;height:80%" autoplay playsinline muted></video>
+                        <img loading="lazy" decoding="async" class="block venue-blend" src="Home%20page/cr%20code%20checkin/IMG_A165BDA486F0-3.jpeg" alt="QR check-in"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="home"></button>
+                        <button class="venue-hit" style="top:6%;right:0;width:16%;height:5%" data-action="openQrSheet"></button>
+                        <button class="venue-hit" style="top:12.5%;left:50%;width:50%;height:5.5%" data-action="go" data-target="qrlast"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-qrlast" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="Home%20page/cr%20code%20checkin/IMG_A165BDA486F0-4.jpeg" alt="Last check-in"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="home"></button>
+                        <button class="venue-hit" style="top:6%;right:0;width:16%;height:5%" data-action="openQrSheet"></button>
+                        <button class="venue-hit" style="top:12.5%;left:0;width:50%;height:5.5%" data-action="go" data-target="qrcheck"></button>
+                    </div>
+                </div>
+            </section>
+            <div class="lic-sheet" id="qrSheet" hidden>
+                <div class="lic-sheet-scrim" data-action="closeQrSheet"></div>
+                <div class="lic-sheet-panel">
+                    <img loading="lazy" decoding="async" src="_generated/qr-sheet.png" alt="Menu"/>
+                    <button class="lic-sheet-close" style="width:20%;height:26%" data-action="closeQrSheet"></button>
+                </div>
+            </div>
+            <!-- ============ VENUE SIGN IN ============ -->
+            <section id="screen-venue1" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="license%20page/venue%20sign%20in/IMG_9203.jpg" alt="Venue sign in"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="license"></button>
+                        <button class="venue-hit" style="top:71%;left:4%;width:92%;height:7%" data-action="go" data-target="venue2"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-venue2" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <video id="venueVideo" class="venue-video" autoplay playsinline muted></video>
+                        <img loading="lazy" decoding="async" class="block venue-blend" src="license%20page/venue%20sign%20in/IMG_9204.jpg" alt="Scan"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="venue1"></button>
+                        <button class="venue-hit" style="top:6%;right:0;width:16%;height:5%" data-action="openVenueSheet"></button>
+                        <button class="venue-hit" style="top:12.5%;left:50%;width:50%;height:5.5%" data-action="go" data-target="venue3"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="screen-venue3" class="screen">
+                <div class="scroll">
+                    <div class="venue-wrap">
+                        <img loading="lazy" decoding="async" class="block" src="license%20page/venue%20sign%20in/IMG_9205.jpg" alt="Active sign ins"/>
+                        <button class="venue-hit" style="top:6%;left:0;width:16%;height:5%" data-action="go" data-target="venue1"></button>
+                        <button class="venue-hit" style="top:6%;right:0;width:16%;height:5%" data-action="openVenueSheet"></button>
+                        <button class="venue-hit" style="top:12.5%;left:0;width:50%;height:5.5%" data-action="go" data-target="venue2"></button>
+                    </div>
+                </div>
+            </section>
+            <div class="lic-sheet" id="venueSheet" hidden>
+                <div class="lic-sheet-scrim" data-action="closeVenueSheet"></div>
+                <div class="lic-sheet-panel">
+                    <img loading="lazy" decoding="async" src="_generated/venue-sheet.png" alt="Menu"/>
+                    <button class="lic-sheet-close" style="width:20%;height:38%" data-action="closeVenueSheet" aria-label="Close"></button>
+                </div>
+            </div>
+            <section id="screen-account" class="screen" style="background:#1b1f24;padding:env(safe-area-inset-top) 0 0 0;margin:0;overflow-y:auto;">
+                <div style="position:relative;width:100%;margin:0;padding:0;">
+                    <img loading="lazy" decoding="async" src="images/account-screen.png" alt="Manage account" style="width:100%;height:auto;display:block;margin:0;padding:0;">
+                    <p id="account-email" class="account-email" hidden></p>
+                    <button class="account-security-hit" data-action="go" data-target="security" aria-label="Security settings"></button>
+                    <button class="account-personal-hit" data-action="go" data-target="personal" aria-label="Personal details"></button>
+                    <button data-action="back" aria-label="Back" style="position:absolute;top:0;left:0;width:22%;height:12%;background:transparent;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;"></button>
+                </div>
+            </section>
+            <!-- ============ SHARED BOTTOM NAV ============ -->
+            <section id="screen-personal" class="screen">
+                <header class="personal-header"><button data-action="go" data-target="account" aria-label="Back to Manage account">‹</button><h1>Personal details</h1></header>
+                <p class="personal-demo-banner"></p>
+                <div class="scroll personal-scroll">
+                    <h2 class="personal-section-title">Your details</h2>
+                    <div class="personal-row"><span><strong>Preferred name</strong><span id="personal-name">Add your name</span></span></div>
+                    <div class="personal-row"><span><strong>Email</strong><span id="personal-email">Add your email</span></span></div>
+                    <div class="personal-row"><span><strong>Australian mobile number</strong><span id="personal-mobile">Add your mobile number</span></span></div>
+                    <div class="personal-row"><span><strong>Phone number</strong><span id="personal-phone">Add landline or international number</span></span></div>
+                    <h2 class="personal-section-title">Address</h2>
+                    <div class="personal-row"><span><strong>Residential address</strong><span id="personal-residential">Add your address</span></span></div>
+                    <div class="personal-row"><span><strong>Mailing address</strong><span id="personal-mailing">Add your address</span></span></div>
+                    <div class="personal-feedback"><h2>How was your personal details experience?</h2><div><button type="button" data-personal-feedback="good" aria-pressed="false">Good</button><button type="button" data-personal-feedback="poor" aria-pressed="false">Not so good</button></div><p id="personal-feedback-status" role="status"></p><small></small></div>
+                </div>
+            </section>
+            <section id="screen-security" class="screen" aria-labelledby="security-title">
+                <header class="security-header"><button id="security-back" type="button" aria-label="Back to Manage account">‹</button><h1 id="security-title" tabindex="-1">Security settings</h1></header>
+                <div class="security-scroll">
+                    <div id="security-main">
+                        <div class="security-face">
+                            <div class="security-face-line"><strong>Face ID</strong><button id="security-face-toggle" class="security-switch" type="button" role="switch" aria-checked="false" aria-label="Face ID" disabled><span>Off</span><i aria-hidden="true"></i></button></div>
+                            <button id="security-auto-open" class="security-auto-open" type="button" disabled><strong id="security-auto-label">Automatically on log in</strong><span class="security-arrow" aria-hidden="true">→</span></button>
+                        </div>
+                        <button id="security-mfa-open" class="security-row" type="button" disabled><strong>Multi-factor authentication</strong><span class="security-arrow" aria-hidden="true">→</span></button>
+                        <button id="security-pin-open" class="security-row" type="button" disabled><strong>Change PIN</strong><span class="security-arrow" aria-hidden="true">→</span></button>
+                        <button id="security-lock-open" class="security-row" type="button" disabled><strong>Auto lock</strong><span id="security-lock-label">After 5 minutes</span><span class="security-arrow" aria-hidden="true">→</span></button>
+                        <p id="security-status" class="security-note" role="status" aria-live="polite"></p>
+                    </div>
+                    <div id="security-auto" hidden>
+                        <p class="security-note">Choose when to request your device’s Face ID or passkey prompt.</p>
+                        <div role="group" aria-label="Face ID login preference">
+                            <button type="button" class="security-choice" data-security-auto="true" aria-pressed="true">Automatically on log in<span aria-hidden="true">✓</span></button>
+                            <button type="button" class="security-choice" data-security-auto="false" aria-pressed="false">When I tap Face ID<span aria-hidden="true">✓</span></button>
+                        </div>
+                        <p class="security-note">Your browser controls the prompt. Your PIN is always available.</p>
+                    </div>
+                    <div id="security-lock" hidden>
+                        <p class="security-note">Lock this demo after inactivity, including time spent in another app.</p>
+                        <div role="group" aria-label="Auto lock delay">
+                            <button type="button" class="security-choice" data-security-lock="1" aria-pressed="false">After 1 minute<span aria-hidden="true">✓</span></button>
+                            <button type="button" class="security-choice" data-security-lock="5" aria-pressed="true">After 5 minutes<span aria-hidden="true">✓</span></button>
+                            <button type="button" class="security-choice" data-security-lock="15" aria-pressed="false">After 15 minutes<span aria-hidden="true">✓</span></button>
+                            <button type="button" class="security-choice" data-security-lock="0" aria-pressed="false">Never<span aria-hidden="true">✓</span></button>
+                        </div>
+                        <p class="security-note">This is a local screen lock on this browser.</p>
+                    </div>
+                    <div id="security-mfa" hidden>
+                        <div class="security-mfa-intro"><h2>Multi-factor authentication</h2><p>Additional verification methods for this demo.</p></div>
+                        <div class="security-method"><span class="security-method-icon" aria-hidden="true">▤</span><div><strong>Text message (SMS)</strong><p id="security-mfa-phone">No mobile number saved</p><small>SMS verification is not connected.</small></div><span class="security-unavailable">Unavailable</span></div>
+                        <div class="security-method"><span class="security-method-icon" aria-hidden="true">▯</span><div><strong>App notifications</strong><p>Push verification is not connected.</p></div><span class="security-unavailable">Unavailable</span></div>
+                        <div class="security-method"><span class="security-method-icon" aria-hidden="true">♧</span><div><strong>Authenticator app</strong><p>One-time code verification is not connected.</p></div><span class="security-unavailable">Unavailable</span></div>
+                        <aside class="security-mfa-info"><h2>Important things to know</h2><ul><li>These methods are not enabled and do not send notifications or codes.</li><li>Your saved mobile number is shown for reference only.</li><li>Face ID uses the website’s existing passkey service. This demo is not connected to a government account.</li></ul></aside>
+                    </div>
+                    <div id="security-pin" hidden>
+                        <p class="security-pin-brand">AccessHub <small>DEMO</small></p>
+                        <h2 id="security-pin-heading" tabindex="-1">Enter your current PIN</h2>
+                        <p class="security-pin-hint">PIN for this demo on this browser only</p>
+                        <div id="security-pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                        <p id="security-pin-progress" class="security-sr" role="status" aria-live="polite">0 of 4 digits entered</p>
+                        <p id="security-pin-error" role="alert"></p>
+                        <div id="security-keypad" role="group" aria-label="PIN keypad">
+                            <button type="button" data-security-digit="1" aria-label="1">1<small>&nbsp;</small></button><button type="button" data-security-digit="2" aria-label="2">2<small>ABC</small></button><button type="button" data-security-digit="3" aria-label="3">3<small>DEF</small></button>
+                            <button type="button" data-security-digit="4" aria-label="4">4<small>GHI</small></button><button type="button" data-security-digit="5" aria-label="5">5<small>JKL</small></button><button type="button" data-security-digit="6" aria-label="6">6<small>MNO</small></button>
+                            <button type="button" data-security-digit="7" aria-label="7">7<small>PQRS</small></button><button type="button" data-security-digit="8" aria-label="8">8<small>TUV</small></button><button type="button" data-security-digit="9" aria-label="9">9<small>WXYZ</small></button>
+                            <span></span><button type="button" data-security-digit="0" aria-label="0">0</button><button type="button" data-security-digit="delete" aria-label="Delete last digit">⌫</button>
+                        </div>
+                    </div>
+                    <p id="security-error" class="security-note" role="alert"></p>
+                </div>
+            </section>
+            <div id="svcToast">Services order saved</div>
+            <!-- ===== SECRET EDIT OVERLAY ===== -->
+            <div id="edit-modal-overlay">
+                <div id="edit-modal">
+                    <header class="christmas-menu-header">
+                        <svg class="christmas-tree" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="m40 5 2.8 6 6.6.8-4.8 4.5 1.2 6.6-5.8-3.2-5.8 3.2 1.2-6.6-4.8-4.5 6.6-.8Z" fill="#f2d38a"/><path d="M36 62h8v12h-8z" fill="#b89766"/><path d="m40 20 16 19h-9l17 18H53l16 12H11l16-12H16l17-18h-9Z" fill="#64ba93"/><path d="m27 43 24 12m-28 4 29 6" fill="none" stroke="#f2d38a" stroke-width="2" stroke-linecap="round"/><g fill="#d95969"><circle cx="39" cy="33" r="3"/><circle cx="29" cy="52" r="3"/><circle cx="49" cy="60" r="3"/></g><g fill="#fff9eb"><circle cx="48" cy="45" r="2"/><circle cx="31" cy="63" r="2"/></g></svg>
+                        <div><p class="christmas-menu-eyebrow">Christmas edition</p><h2>Your settings</h2><p class="christmas-menu-caption">Acceshub always up since 15/10/2026</p></div>
+                    </header>
+                    <label>Photo URL</label>
+                    <div style="display:flex; gap:8px; align-items:center">
+                        <input type="text" id="edit-photo" placeholder="images/licence-pic.svg" style="flex:1"/>
+                        <input type="file" id="edit-photo-file" accept="image/*,.heic,.heif" style="display:none"/>
+                        <button type="button" id="edit-photo-choose" style="background:#3a3f45; padding:8px 12px; border-radius:8px;">Choose Photo</button>
+                    </div>
+                    <p id="photo-upload-status" class="demo-settings-note" role="status" aria-live="polite">Photos are resized on this device before saving. Maximum upload: 20 MB.</p>
+                    <button type="button" id="edit-customer-details">Contact &amp; purchase details</button>
+                    <p class="demo-settings-note"><a href="faq.html" target="_blank" rel="noopener noreferrer" style="color:#ffc08c">Photo or saving problem? Open Help & FAQ ↗</a></p>
+                    <img id="edit-photo-preview" alt="Selected demo photo preview" hidden style="width:84px;height:104px;object-fit:contain;border-radius:8px;margin-top:10px">
+                    <label>Full Name</label>
+                    <input type="text" id="edit-name"/>
+                    <label>Licence Number</label>
+                    <input type="text" id="edit-number"/>
+                    <label>Expiry (e.g. 03 Nov 2030)</label>
+                    <input type="text" id="edit-expiry"/>
+                    <label>Date of Birth</label>
+                    <input type="text" id="edit-dob"/>
+                    <label>Address (two lines)</label>
+                    <textarea id="edit-address" rows="2"></textarea>
+                    <section class="demo-settings-section" aria-labelledby="signature-heading">
+                        <h3 id="signature-heading">Signature preview</h3>
+                        <p class="demo-settings-note">Draw with your finger or mouse, or type below. Save displays your drawing in the labelled demo block. Cancel keeps the previous drawing.</p>
+                        <label for="signature-text">Type signature (optional)</label>
+                        <input id="signature-text" type="text" maxlength="80" autocomplete="off"/>
+                        <canvas id="signature-pad" width="900" height="300" aria-label="Signature preview"></canvas>
+                        <button id="signature-clear" type="button" class="cancel">Clear signature</button>
+                    </section>
+                    <section class="demo-settings-section" aria-labelledby="passkey-settings-heading">
+                        <h3 id="passkey-settings-heading">Face ID</h3>
+                        <p class="demo-settings-note">Use your device to unlock this demo. Your face and fingerprints stay on your device. Your PIN remains available.</p>
+                        <button id="passkey-setup" type="button" hidden>Add another passkey</button>
+                        <button id="passkey-remove" type="button" role="switch" aria-checked="false" aria-label="Face ID unlock" aria-describedby="passkey-settings-message">Face ID: Off</button>
+                        <p id="passkey-settings-message" class="demo-settings-note" role="status" aria-live="polite"></p>
+                    </section>
+                    <section class="demo-settings-section" aria-labelledby="account-email-heading">
+                        <h3 id="account-email-heading">Contact details</h3>
+                        <div class="settings-contact-grid"><div>
+                        <label for="settings-email">Email address</label>
+                        <input id="settings-email" type="email" inputmode="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="settings-email-note"/>
+                        </div><div><label for="settings-phone">Mobile number</label><input id="settings-phone" type="tel" inputmode="tel" maxlength="32" autocomplete="tel" placeholder="04xx xxx xxx"/></div></div>
+                        <label for="settings-other-phone">Landline or international number (optional)</label><input id="settings-other-phone" type="tel" inputmode="tel" maxlength="32" autocomplete="off"/>
+                        <p id="settings-email-note" class="demo-settings-note">Signature and contact details are saved to your access profile on this website.</p>
+                    </section>
+                    <section class="demo-settings-section" aria-labelledby="change-pin-heading">
+                        <h3 id="change-pin-heading">Change PIN</h3>
+                        <p class="demo-settings-note">Choose four digits for this browser. Leave these fields blank to keep your PIN.</p>
+                        <label for="settings-current-pin">Current PIN</label><input id="settings-current-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"/>
+                        <label for="settings-new-pin">New PIN</label><input id="settings-new-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"/>
+                        <label for="settings-confirm-pin">Confirm new PIN</label><input id="settings-confirm-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"/>
+                    </section>
+                    <div id="demo-settings-error" role="alert"></div>
+                    <div class="actions">
+                        <button class="cancel" id="edit-cancel">Cancel</button>
+                        <button id="edit-save">Save</button>
+                    </div>
+                </div>
+            </div>
+            <nav id="bottomnav" data-active="home" aria-label="Main navigation">
+                <img class="nav-art nav-art-home" decoding="async" src="Home%20page/home%20navigation%20bar%20bar.png" alt="" aria-hidden="true"/>
+                <img class="nav-art nav-art-services" decoding="async" src="services%20page/services%20navigation%20bar.png" alt="" aria-hidden="true"/>
+                <img class="nav-art nav-art-wallet" decoding="async" src="wallet%20page/wallet%20navigation%20bar.png" alt="" aria-hidden="true"/>
+                <span class="nav-indicator" aria-hidden="true"></span>
+                <button class="navhit nav-home" data-nav="home" aria-label="Home" aria-current="page"></button>
+                <button class="navhit nav-services" data-nav="services" aria-label="Services"></button>
+                <button class="navhit nav-wallet" data-nav="wallet" aria-label="Wallet"></button>
+            </nav>
+        </div>
+        <script src="photo-upload.js?v=1"></script>
+        <script src="demo-settings.js?v=server-2"></script>
+        <script>
+let demoLoggedIn = false;
+let demoActivated = false;
+const activationOverlay = document.getElementById('key-prompt-overlay');
+const keyInput = document.getElementById('key-input');
+const keyError = document.getElementById('key-error');
+const pinInput = document.getElementById('login-pin');
+const pinError = document.getElementById('pin-error');
+const pinDots = [...document.querySelectorAll('#pin-dots span')];
+let pinRevealIndex=-1, pinMaskTimer, pinSubmitTimer, pinBusy=false;
+const pinScreen=document.getElementById('screen-splash');
+const pinEntry=document.getElementById('pin-entry');
+function updatePinDots(){pinDots.forEach((dot,i)=>{
+ const filled=i<pinInput.value.length;
+ dot.classList.toggle('filled',filled);dot.classList.toggle('current',i===pinInput.value.length);
+ dot.classList.toggle('masked',filled && i!==pinRevealIndex);
+ dot.textContent=filled ? (i===pinRevealIndex ? pinInput.value[i] : '•') : '';
+});}
+function focusDemoPin(){demoActivated=true;activationOverlay.classList.add('hidden');document.documentElement.classList.add('has-stored-key');pinScreen.classList.add('pin-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('returning-login')));pinInput.focus({preventScroll:true});window.DemoLogin?.ready();}
+function changeDemoPin(value){
+ if(!demoActivated || pinBusy || !pinScreen.classList.contains('active'))return;
+ const previousLength=pinInput.value.length;
+ clearTimeout(pinMaskTimer);pinError.textContent='';pinEntry.classList.remove('pin-invalid');pinScreen.classList.remove('pin-has-error');pinScreen.classList.add('pin-ready');
+ pinInput.value=value.replace(/[^0-9]/g,'').slice(0,4);
+ pinRevealIndex=pinInput.value.length>previousLength ? pinInput.value.length-1 : -1;
+ updatePinDots();pinMaskTimer=setTimeout(()=>{pinRevealIndex=-1;updatePinDots();},550);
+ if(pinInput.value.length!==4)return;
+ pinBusy=true;
+ pinSubmitTimer=setTimeout(()=>{
+  pinRevealIndex=-1;updatePinDots();
+  if(pinInput.value===DemoSettings.getPin()){
+   pinInput.value='';updatePinDots();
+   window.DemoLogin.afterPin();
+  }else{
+   pinError.textContent='Incorrect PIN for this device. Try again.';pinEntry.classList.add('pin-invalid');pinScreen.classList.add('pin-has-error');
+   pinSubmitTimer=setTimeout(()=>{pinInput.value='';pinBusy=false;pinRevealIndex=-1;updatePinDots();pinEntry.classList.remove('pin-invalid');},360);
+  }
+ },120);
+}
+async function demoRequest(url, body){
+ const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+ const text=await response.text();let result;
+ try{result=JSON.parse(text);}catch{throw new Error('The access service returned an invalid or empty response (HTTP '+response.status+'). Please contact the site administrator.');}
+ if(!result || typeof result!=='object' || Array.isArray(result))throw new Error('The access service returned an invalid response. Please try again.');
+ if(!response.ok){const error=new Error(result.error || 'Request failed (HTTP '+response.status+')');error.status=response.status;error.code=result.code;throw error;}
+ return result;
+}
+async function submitDemoKey(){
+ const submit=document.getElementById('key-submit');if(submit.disabled)return;submit.disabled=true;submit.setAttribute('aria-busy','true');keyError.textContent='Checking your code…';
+ try{const referralInput=document.getElementById('login-referral-code');const result=await demoRequest('/api/activate',{key:keyInput.value.trim(),referralCode:referralInput.value.trim(),previousToken:localStorage.getItem('demoActivationToken')||undefined});localStorage.setItem('demoActivationToken',result.token);keyInput.value='';referralInput.value='';keyError.textContent='';focusDemoPin();checkBrowserAccess();}
+ catch(error){keyError.textContent=error.message;}
+ finally{submit.disabled=false;submit.removeAttribute('aria-busy');}
+}
+document.getElementById('key-submit').addEventListener('click',submitDemoKey);
+keyInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitDemoKey();}});
+document.getElementById('login-referral-code').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitDemoKey();}});
+pinInput.addEventListener('click',()=>{if(demoActivated&&!pinBusy)pinScreen.classList.add('pin-ready');});
+let previousPinValue='';
+pinInput.addEventListener('beforeinput',()=>{previousPinValue=pinInput.value;});
+pinInput.addEventListener('input',()=>{const next=pinInput.value;pinInput.value=previousPinValue;changeDemoPin(next);previousPinValue=pinInput.value;});
+function pressDemoKey(key){changeDemoPin(key==='delete'?pinInput.value.slice(0,-1):pinInput.value+key);previousPinValue=pinInput.value;}
+document.querySelectorAll('.pin-key').forEach(button=>button.addEventListener('click',()=>pressDemoKey(button.dataset.key)));
+document.addEventListener('keydown',event=>{
+ if(!demoActivated || !pinScreen.classList.contains('active') || event.ctrlKey || event.metaKey || event.altKey)return;
+ if(/^[0-9]$/.test(event.key) || event.key==='Backspace'){
+  event.preventDefault();const key=event.key==='Backspace'?'delete':event.key;
+  pressDemoKey(key);const button=document.querySelector('.pin-key[data-key="'+key+'"]');
+  if(button){button.classList.add('pressed');setTimeout(()=>button.classList.remove('pressed'),110);}
+ }
+});
+
+updatePinDots();
+let checkingAccess = false;
+let accessExpiryTimer;
+async function checkBrowserAccess() {
+ const token=localStorage.getItem('demoActivationToken');
+ if(!token){document.documentElement.classList.remove('has-stored-key','returning-login');return;}
+ if(checkingAccess)return;
+ checkingAccess=true;
+ try {
+  const activityPages={'screen-home':'Home','screen-services':'Services','screen-wallet':'Wallet','screen-license':'Licence','screen-account':'Account','screen-personal':'Personal details','screen-security':'Security settings','screen-fines':'Fines and demerits','screen-splash':'Login'};
+  const activityPage=activityPages[document.querySelector('.screen.active')?.id]||'Website';
+  const result=await demoRequest('/api/session',{token,activity:{visible:!document.hidden&&document.getElementById('key-generator-modal').classList.contains('hidden'),page:activityPage}});
+  if(token!==localStorage.getItem('demoActivationToken'))return;
+  clearTimeout(accessExpiryTimer);
+  if(Number.isFinite(result.remainingMs))accessExpiryTimer=setTimeout(checkBrowserAccess,Math.min(2147483647,Math.max(100,result.remainingMs+50)));
+  if(!demoActivated){keyError.textContent='';focusDemoPin();}
+ } catch(error) {
+  if(token!==localStorage.getItem('demoActivationToken'))return;
+  if(error.status===401 || error.status===403 || !demoActivated){
+   demoActivated=false;demoLoggedIn=false;clearTimeout(pinSubmitTimer);pinBusy=false;pinInput.value='';updatePinDots();window.DemoLogin?.cancel();
+   clearTimeout(accessExpiryTimer);
+   document.documentElement.classList.remove('has-stored-key','returning-login');
+   activationOverlay.classList.remove('hidden');keyError.textContent=error.message;
+   if(error.status===401)localStorage.removeItem('demoActivationToken');
+   show('splash');
+  }
+ } finally {checkingAccess=false;if(token!==localStorage.getItem('demoActivationToken'))checkBrowserAccess();}
+}
+checkBrowserAccess();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkBrowserAccess();});
+window.addEventListener('focus',checkBrowserAccess);
+setInterval(()=>{if(!document.hidden)checkBrowserAccess();},15000);
+/* ============================================================
+   Keep the home scroll offset (--top-h) matched to the real
+   rendered height of the fixed top bar (which scales with width).
+============================================================ */
+function syncTopH(){
+  const tb = document.querySelector('#screen-home .topbar');
+  // offsetHeight is 0 while the home screen is display:none â ignore then
+  if(tb && tb.offsetHeight > 0){
+    document.documentElement.style.setProperty('--top-h', tb.offsetHeight + 'px');
+  }
+}
+window.addEventListener('load', syncTopH);
+window.addEventListener('resize', syncTopH);
+document.querySelector('#screen-home .topbar img').addEventListener('load', syncTopH);
+
+/* ============================================================
+   ROUTER
+============================================================ */
+const screens = {
+  splash:  document.getElementById('screen-splash'),
+  home:    document.getElementById('screen-home'),
+  services:document.getElementById('screen-services'),
+  wallet:  document.getElementById('screen-wallet'),
+  license: document.getElementById('screen-license'),
+  account: document.getElementById('screen-account'),
+  personal: document.getElementById('screen-personal'),
+  security: document.getElementById('screen-security'),
+  notifications: document.getElementById('screen-notifications'),
+  fines: document.getElementById('screen-fines'),
+  favmanage: document.getElementById('screen-favmanage'),
+  svcdisaster: document.getElementById('screen-svcdisaster'),
+  voucher1: document.getElementById('screen-voucher1'),
+  voucher2: document.getElementById('screen-voucher2'),
+  voucherhelp: document.getElementById('screen-voucherhelp'),
+  qrcheck: document.getElementById('screen-qrcheck'),
+  qrlast: document.getElementById('screen-qrlast'),
+  siri: document.getElementById('screen-siri'),
+  about: document.getElementById('screen-about'),
+  feedback: document.getElementById('screen-feedback'),
+  myrego: document.getElementById('screen-myrego'),
+  addrego: document.getElementById('screen-addrego'),
+  venue1: document.getElementById('screen-venue1'),
+  venue2: document.getElementById('screen-venue2'),
+  venue3: document.getElementById('screen-venue3'),
+  registrations: document.getElementById('screen-registrations'),
+};
+const bottomnav = document.getElementById('bottomnav');
+function updateBottomNav(name) {
+  const selected = name === 'svcdisaster' ? 'services' : name;
+  bottomnav.dataset.active = selected;
+  const order = ['home','services','wallet'];
+  bottomnav.style.setProperty('--nav-index', String(Math.max(0, order.indexOf(selected))));
+  bottomnav.querySelectorAll('[data-nav]').forEach(button => {
+    if (button.dataset.nav === selected) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+}
+const NAV_PAGES = ['home','services','wallet','svcdisaster'];   // pages that show the bottom nav
+let previous = 'home';
+let licensePageAnimation = null;
+let licensePreviousScreen = null;
+
+function clearLicenseTransition(){
+  if(licensePageAnimation){
+    licensePageAnimation.onfinish = null;
+    licensePageAnimation.cancel();
+    licensePageAnimation = null;
+  }
+  if(licensePreviousScreen) licensePreviousScreen.classList.remove('lic-page-underlay');
+  licensePreviousScreen = null;
+  screens.license.classList.remove('lic-page-entering');
+}
+
+function slideLicensePage(fromScreen){
+  const page = screens.license;
+  if(!fromScreen || fromScreen === page || window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof page.animate !== 'function') return;
+  licensePreviousScreen = fromScreen;
+  fromScreen.classList.add('lic-page-underlay');
+  page.classList.add('lic-page-entering');
+  const animation = page.animate([
+    {transform: 'translateX(100%)'},
+    {transform: 'translateX(0)'}
+  ], {duration: 300, easing: 'cubic-bezier(.22,1,.36,1)'});
+  licensePageAnimation = animation;
+  animation.onfinish = () => {
+    if(licensePageAnimation === animation) clearLicenseTransition();
+  };
+}
+
+function requestLicenseOpen(){
+  if(!demoLoggedIn || screens.license.classList.contains('active')) return;
+  show('license');
+}
+
+function show(name){
+  if(!demoLoggedIn && name !== 'splash') return;
+  if(!screens[name]) return;
+  clearLicenseTransition();
+  const fromScreen = Object.values(screens).find(s => s.classList.contains('active'));
+  if(name !== 'license') previous = (NAV_PAGES.includes(name) ? name : previous);
+  Object.values(screens).forEach(s => s.classList.remove('active'));
+  screens[name].classList.add('active');
+  window.SecuritySettings?.onNavigate(name);
+  window.WelcomeScreen?.onNavigate(name);
+  DemoSettings.onNavigate(name);
+  window.CustomerDetails?.onNavigate(name);
+  if(name === 'license') slideLicensePage(fromScreen);
+
+  if(name === 'home') syncTopH();   // measure the top bar now it's visible
+  if(name === 'notifications') ntfTab('inbox');   // always open on Inbox
+  if(name === 'fines' && window.FinesDemo) window.FinesDemo.reset();
+  if(name === 'personal' && window.AccountDetails) window.AccountDetails.render();
+  if(name !== 'license') screens.license.querySelectorAll('video').forEach(video => video.pause());
+  if(name === 'license'){ licSlideIn(); enableLicTilt();
+    screens.license.querySelectorAll('video').forEach(video => video.play().catch(()=>{}));
+    if(licSheet){ licSheet.classList.remove('open'); licSheet.hidden = true; }
+    if(licClassInfo){ licClassInfo.classList.remove('open'); licClassInfo.hidden = true; }
+    if(licCondInfo){ licCondInfo.classList.remove('open'); licCondInfo.hidden = true; }
+  }
+
+  // live camera only while the registrations page is open
+  if(name === 'registrations'){ startRegoCam(); }
+  else { stopRegoCam(); }
+  if(name === 'venue2'){ startVenueCam(); } else { stopVenueCam(); }
+  if(name === 'qrcheck'){ startQrCam(); } else { stopQrCam(); }
+
+  // reset that screen's scroll to top
+  const sc = screens[name].querySelector('.scroll');
+  if(sc) sc.scrollTop = 0;
+
+  // bottom nav
+  if(NAV_PAGES.includes(name)){
+    updateBottomNav(name);
+    bottomnav.classList.add('show');
+  }else{
+    bottomnav.classList.remove('show');
+  }
+  window.AppMotion?.navigate(fromScreen, screens[name]);
+}
+
+/* ============================================================
+   LOGIN -> FACE ID (Dynamic Island) -> HOME
+   The Face ID pill drops out of the island over the login page,
+   scans, shows a green check, retracts, then opens Home.
+============================================================ */
+/* ============================================================
+   BOTTOM NAV
+============================================================ */
+document.querySelectorAll('#bottomnav .navhit').forEach(btn => {
+  btn.addEventListener('click', () => show(btn.dataset.nav));
+});
+
+/* ============================================================
+   HOME SERVICES HOTSPOTS
+   top/height are % of the services image height. Tweak freely.
+============================================================ */
+const LOGIN2 = 'https://login.service.nsw.gov.au/login?state=hKFo2SBaci1WS3Q3UERZVlZtaFhJc0hVRnNfWlF0Sm9qSkgwMaFupWxvZ2luo3RpZNkgWkc5aXRSbk0xYjlUYWEyX0ZVb0h5SFJiUU1CQ1dTTmijY2lk2SB5eU9BTmlpSGduYW5rU2drbmZ1ZFh3eUFtUmJUV2xiWg&client=yyOANiiHgnankSgknfudXwyAmRbTWlbZ&protocol=oauth2&response_type=code&scope=offline_access%20openid%20profile%20email%20enroll%20read%3Aauthenticators%20remove%3Aauthenticators&audience=https%3A%2F%2Fapi.g.service.nsw.gov.au&redirect_uri=https%3A%2F%2Fapi.g.service.nsw.gov.au%2Fv1%2Fidentity%2Foauth%2Fcallback&nonce=w5cFJe5RTfkXuK1zTFWEdhmp7QtA2k8GPseiz2ZwduE&code_challenge=vXYx0SjZMHrBisCAq7lpLeczUMu2t_riOJ-YwPE9Rm4&code_challenge_method=S256&request_client_id=22czggvJkiGtZHwXWiHXyrO82TOCjlbi';
+/* one entry per row; order of THIS array never changes â svcOrder holds the display order,
+   so each row keeps its assigned action wherever it moves */
+const SVC_ITEMS = [
+  { action:'registrations' },                       // Registrations
+  { action:'fines' },                               // Fines and demerits
+  { action:'go', target:'voucher1' },               // Vouchers
+  { action:'link', url:LOGIN2 },                    // Disaster support & grants
+  { action:'link', url:LOGIN2 },                    // Locations
+  { action:'go', target:'qrcheck' },                // QR code check-in
+  { action:'link', url:LOGIN2 },                    // Check a licence or credential
+];
+
+/* pixel bands (top,height) of each slice in the source PNGs; gaps split at midpoints
+   so stacked slices reproduce the full image exactly */
+const SVC_IMGS = {
+  normal: { src:'Home%20page/home%20services.png', w:1179,
+            header:[0,135],
+            rows:[[135,228],[363,228],[591,228],[819,228],[1047,228],[1275,228],[1503,228]],
+            footer:[1731,224] },
+  reorder:{ src:'Home%20page/home%20services%20reorder.png', w:1179,
+            header:[0,185],
+            rows:[[185,204],[389,204],[593,204],[797,204],[1001,204],[1205,204],[1409,204]],
+            footer:[1613,223] }
+};
+
+const wrap = document.getElementById('homeServices');
+let svcOrder = [0,1,2,3,4,5,6];
+try{ const s = JSON.parse(localStorage.getItem('svcOrder')); if(Array.isArray(s) && s.length === 7) svcOrder = s; }catch(e){}
+let svcReorderMode = false, svcSavedOrder = null;
+
+function svcSlice(cfg, band){
+  const d = document.createElement('div');
+  d.className = 'svc-slice';
+  d.style.aspectRatio = cfg.w + ' / ' + band[1];
+  const img = document.createElement('img');
+  img.src = cfg.src;
+  img.draggable = false;
+  /* margin-top % is relative to width, so the offset scales with the container */
+  img.style.marginTop = (-(band[0] / cfg.w) * 100) + '%';
+  d.appendChild(img);
+  return d;
+}
+function svcHit(action, pos){
+  const b = document.createElement('button');
+  b.className = 'svc-hit';
+  b.dataset.action = action;
+  Object.assign(b.style, pos);
+  return b;
+}
+function renderServices(){
+  const cfg = SVC_IMGS[svcReorderMode ? 'reorder' : 'normal'];
+  wrap.innerHTML = '';
+  wrap.classList.toggle('reordering', svcReorderMode);
+
+  const head = svcSlice(cfg, cfg.header);
+  if(svcReorderMode){
+    head.appendChild(svcHit('svcCancel', { left:'62%', width:'22%', top:'25%', height:'60%' }));
+    head.appendChild(svcHit('svcSave',   { left:'84%', width:'15%', top:'25%', height:'60%' }));
+  }else{
+    head.appendChild(svcHit('svcReorder',{ left:'74%', width:'25%', top:'15%', height:'75%' }));
+  }
+  wrap.appendChild(head);
+
+  svcOrder.forEach(itemIdx => {
+    const row = svcSlice(cfg, cfg.rows[itemIdx]);
+    row.classList.add('svc-row');
+    if(!svcReorderMode){
+      const it = SVC_ITEMS[itemIdx];
+      row.dataset.action = it.action;
+      if(it.target) row.dataset.target = it.target;
+      if(it.url) row.dataset.url = it.url;
+    }
+    wrap.appendChild(row);
+  });
+
+  wrap.appendChild(svcSlice(cfg, cfg.footer));
+}
+renderServices();
+
+/* drag-to-reorder (reorder mode only) */
+let svcDrag = null;
+wrap.addEventListener('pointerdown', (e) => {
+  if(!svcReorderMode) return;
+  const row = e.target.closest('.svc-row');
+  if(!row) return;
+  e.preventDefault();
+  const rows = [...wrap.querySelectorAll('.svc-row')];
+  const from = rows.indexOf(row);
+  svcDrag = { row, rows, from, to:from, startY:e.clientY, rowH:row.offsetHeight };
+  row.classList.add('dragging');
+  row.setPointerCapture(e.pointerId);
+});
+wrap.addEventListener('pointermove', (e) => {
+  if(!svcDrag) return;
+  const dy = e.clientY - svcDrag.startY;
+  svcDrag.row.style.transform = 'translateY(' + dy + 'px)';
+  let to = svcDrag.from + Math.round(dy / svcDrag.rowH);
+  to = Math.max(0, Math.min(svcDrag.rows.length - 1, to));
+  if(to !== svcDrag.to){
+    svcDrag.to = to;
+    svcDrag.rows.forEach((r, i) => {
+      if(r === svcDrag.row) return;
+      let shift = 0;
+      if(svcDrag.from < to && i > svcDrag.from && i <= to) shift = -svcDrag.rowH;
+      else if(svcDrag.from > to && i >= to && i < svcDrag.from) shift = svcDrag.rowH;
+      r.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+    });
+  }
+});
+function svcDrop(){
+  if(!svcDrag) return;
+  const { from, to } = svcDrag;
+  if(from !== to) svcOrder.splice(to, 0, svcOrder.splice(from, 1)[0]);
+  svcDrag = null;
+  renderServices();
+}
+wrap.addEventListener('pointerup', svcDrop);
+wrap.addEventListener('pointercancel', svcDrop);
+
+/* "Services order saved" toast */
+let svcToastTimer = null;
+function svcToastShow(){
+  const t = document.getElementById('svcToast');
+  t.classList.add('show');
+  clearTimeout(svcToastTimer);
+  svcToastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ============================================================
+   HOLOGRAM engine (inline â no iframe, works on file:// in the
+   app wrapper). Same shader as rainbow.html; tilt is absolute,
+   so returning to an angle returns to the identical image.
+============================================================ */
+(function(){
+  const HOLO = {
+    scale:0.820, warp:0.22, isotropy:1.00, paletteBands:2.60, layering:0.35,
+    evenBright:0.15, saturation:1.30, exposure:0.72, tiltOffset:0.65,
+    tiltPhase:0.14, sweep:0.03, detail:0.30, morph:0.65, structure:0.38,
+    glare:0.14, darkFloor:0.42, vignette:1.00, smoothing:0.22
+  };
+  const canvas = document.getElementById('licHoloGL');
+  if(!canvas) return;
+  const gl = canvas.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true})
+          || canvas.getContext('experimental-webgl');
+  if(!gl) return;
+
+  const VERT = 'attribute vec2 p; void main(){ gl_Position=vec4(p,0.0,1.0); }';
+  const FRAG = `
+#extension GL_OES_standard_derivatives : enable
+precision highp float;
+uniform vec2 uRes; uniform vec2 uTilt; uniform float uPhase; uniform float uTime;
+uniform float uScale,uWarp,uBands,uGlare,uDark,uSat,uExp,uVig,uSweep,uStruct,uMorph,uDetail,uIso,uLayer,uEven;
+
+/* iridescent palette â hues sampled from the real licence laminate */
+vec3 palette(float t){
+  t=fract(t); const int N=7; vec3 c[8];
+  c[0]=vec3(0.92,0.84,0.14); // olive-yellow (hue 54 deg, from the real card)
+  c[1]=vec3(0.51,0.92,0.12); // green (hue 91 deg, from the real card)
+  c[2]=vec3(0.20,0.92,0.56); // green-teal (hue 150 deg, from the real card)
+  c[3]=vec3(0.18,0.92,0.87); // teal (hue 176 deg, from the real card)
+  c[4]=vec3(0.14,0.54,0.92); // blue (hue 209 deg, from the real card)
+  c[5]=vec3(0.24,0.07,0.92); // violet (hue 252 deg, from the real card)
+  c[6]=vec3(0.78,0.07,0.92); // magenta (hue 290 deg, from the real card)
+  c[7]=c[0];
+  float x=t*float(N); int idx=int(floor(x)); float f=smoothstep(0.0,1.0,fract(x));
+  vec3 a=c[0], b=c[1];
+  for(int i=0;i<N;i++){ if(i==idx){ a=c[i]; b=c[i+1]; } }
+  return mix(a,b,f);
+}
+
+float vhash(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }
+float vnoise(vec2 q){
+  vec2 i=floor(q), f=fract(q);
+  f=f*f*(3.0-2.0*f);
+  return mix(mix(vhash(i),               vhash(i+vec2(1.0,0.0)), f.x),
+             mix(vhash(i+vec2(0.0,1.0)), vhash(i+vec2(1.0,1.0)), f.x), f.y);
+}
+float fbm2(vec2 q){
+  float s=0.0, a=0.58;
+  for(int k=0;k<4;k++){ s += a*(vnoise(q)*2.0-1.0); q = q*2.03 + 3.1; a *= 0.5; }
+  return s;
+}
+void main(){
+  /* ---- METABALL / LIQUID-BLOB FIELD ------------------------------------
+     Round blobs = a sum of smooth radial falloffs, NOT noise contours.
+     Noise contours always give wavy, wiggly edges; summed gaussians give
+     perfectly circular lobes that merge and pull apart like liquid.        */
+  vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;
+  vec2 p = uv * uScale;
+  vec2 drift = uTilt * uMorph;
+
+  /* Continuous domain-warped noise field. There is no cell lattice here at all,
+     so nothing can read as a grid; the warping is what turns smooth noise into
+     rounded liquid-looking lobes that merge and pull apart as you tilt. */
+  vec2 q  = vec2(fbm2(p + drift),
+                 fbm2(p + vec2(5.2,1.3) - drift));
+  vec2 r2 = vec2(fbm2(p + 2.1*q + vec2(1.7,9.2) + drift*0.6),
+                 fbm2(p + 2.1*q + vec2(8.3,2.8) - drift*0.6));
+  float f = 0.5 + 0.5*fbm2(p + 2.4*r2);          // 0..1, smooth everywhere
+
+  /* colour by field strength: concentric rings INSIDE each round blob */
+  float tB = f*uBands*2.2 + uPhase + 0.5;
+  float wf = fwidth(tB);
+  vec3 col=(palette(tB-wf*0.35)+palette(tB)+palette(tB+wf*0.35))/3.0;
+  const vec3 MEAN=vec3(0.523,0.483,0.523);
+  col=mix(col, MEAN, smoothstep(0.35,1.10,wf));
+
+  col *= smoothstep(0.02, 0.22, f);                        // thin dark veins between blobs
+  col *= mix(1.0-uDark, 1.0, smoothstep(0.05, 0.85, f));
+
+  vec2 gc=vec2(uTilt.x*0.9,uTilt.y*0.9);
+  float g=exp(-dot(uv-gc,uv-gc)*7.0);
+  col*=1.0+uGlare*1.6*g;
+  col+=uGlare*0.25*g*vec3(0.9,0.95,1.0);
+
+  float vig=smoothstep(1.35,0.25,length(uv));
+  col*=mix(uVig,1.0,vig);
+
+  float L=dot(col,vec3(0.299,0.587,0.114));
+  col=mix(col, col*(0.58/(L+0.001)), uEven);
+  col=clamp(col,0.0,1.6);
+  float grey=dot(col,vec3(0.299,0.587,0.114));
+  col=mix(vec3(grey),col,uSat);
+  col*=uExp;
+  col=col/(1.0+col*0.35);
+  col=clamp(col,0.0,1.0);
+  gl_FragColor=vec4(col,1.0);
+}`;
+  function compile(type,src){
+    const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s;
+  }
+  gl.getExtension('OES_standard_derivatives');
+  const prog=gl.createProgram();
+  gl.attachShader(prog,compile(gl.VERTEX_SHADER,VERT));
+  gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FRAG));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};
+  ['uRes','uTilt','uPhase','uTime','uScale','uWarp','uBands','uGlare','uDark','uSat','uExp','uVig','uSweep','uStruct','uMorph','uDetail','uIso','uLayer','uEven']
+    .forEach(n => U[n]=gl.getUniformLocation(prog,n));
+  gl.uniform1f(U.uScale,HOLO.scale); gl.uniform1f(U.uWarp,HOLO.warp);
+  gl.uniform1f(U.uBands,HOLO.paletteBands); gl.uniform1f(U.uGlare,HOLO.glare);
+  gl.uniform1f(U.uDark,HOLO.darkFloor); gl.uniform1f(U.uSat,HOLO.saturation);
+  gl.uniform1f(U.uExp,HOLO.exposure); gl.uniform1f(U.uVig,HOLO.vignette);
+  gl.uniform1f(U.uSweep,HOLO.sweep); gl.uniform1f(U.uStruct,HOLO.structure);
+  gl.uniform1f(U.uMorph,HOLO.morph); gl.uniform1f(U.uDetail,HOLO.detail);
+  gl.uniform1f(U.uIso,HOLO.isotropy); gl.uniform1f(U.uLayer,HOLO.layering);
+  gl.uniform1f(U.uEven,HOLO.evenBright);
+
+  let tgt={x:0,y:0,ph:0}, cur={x:0,y:0,ph:0};
+  window.licHoloOrient = function(e){
+    const gamma=(e.gamma||0), beta=(e.beta||0);
+    const nx=Math.max(-1,Math.min(1,gamma/45));
+    const ny=Math.max(-1,Math.min(1,(beta-45)/45));
+    tgt.x=nx*HOLO.tiltOffset; tgt.y=ny*HOLO.tiltOffset;
+    tgt.ph=(nx+ny)*0.5*HOLO.tiltPhase;
+  };
+  /* Desktop: hold the mouse down anywhere on the licence and move it to
+     simulate tilting the phone. Cursor position across the hologram maps to
+     tilt angle exactly like the gyro, so returning the cursor returns the
+     same image. Mouse-only, so touch scrolling is unaffected. */
+  let dragging=false;
+  function applyPointer(cx,cy){
+    const r=canvas.getBoundingClientRect();
+    if(!r.width || !r.height) return;
+    const nx=Math.max(-1,Math.min(1,((cx-r.left)/r.width )*2-1));
+    const ny=Math.max(-1,Math.min(1,((cy-r.top )/r.height)*2-1));
+    tgt.x=nx*HOLO.tiltOffset; tgt.y=ny*HOLO.tiltOffset;
+    tgt.ph=(nx+ny)*0.5*HOLO.tiltPhase;
+  }
+  window.addEventListener('mousedown', e => {
+    const lic=document.getElementById('screen-license');
+    if(!lic || !lic.classList.contains('active')) return;
+    dragging=true; applyPointer(e.clientX,e.clientY);
+  });
+  window.addEventListener('mousemove', e => { if(dragging) applyPointer(e.clientX,e.clientY); });
+  window.addEventListener('mouseup', () => { dragging=false; });
+
+  window.licHoloResize = function(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const w=canvas.clientWidth, h=canvas.clientHeight;
+    if(!w || !h) return;
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height);
+  };
+  window.addEventListener('resize', licHoloResize);
+  (function frame(){
+    cur.x+=(tgt.x-cur.x)*HOLO.smoothing;
+    cur.y+=(tgt.y-cur.y)*HOLO.smoothing;
+    cur.ph+=(tgt.ph-cur.ph)*HOLO.smoothing;
+    if(canvas.width>0){
+      gl.uniform2f(U.uRes,canvas.width,canvas.height);
+      gl.uniform2f(U.uTilt,cur.x,cur.y);
+      gl.uniform1f(U.uPhase,cur.ph);
+      gl.uniform1f(U.uTime,0.0);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+let licTiltOn = false;
+function enableLicTilt(){
+  if(window.licHoloResize) licHoloResize();
+  if(licTiltOn) return; licTiltOn = true;
+  const fwd = e => { if(window.licHoloOrient) licHoloOrient(e); };
+  const D = window.DeviceOrientationEvent;
+  if(D && typeof D.requestPermission === 'function'){
+    D.requestPermission().then(s => { if(s === 'granted') window.addEventListener('deviceorientation', fwd); }).catch(()=>{});
+  }else{
+    window.addEventListener('deviceorientation', fwd);
+  }
+}
+
+/* ============================================================
+   GLOBAL ACTION HANDLER
+============================================================ */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const a = el.dataset.action;
+  if(a === 'license'){ requestLicenseOpen(); enableLicTilt(); }
+  else if(a === 'account') show('account');
+  else if(a === 'go') show(el.dataset.target);
+  else if(a === 'link'){ const u = el.dataset.url; if(window.webkit && webkit.messageHandlers && webkit.messageHandlers.openurl) webkit.messageHandlers.openurl.postMessage(u); else window.open(u, '_blank'); }
+  else if(a === 'openQrSheet') openQrSheet();
+  else if(a === 'closeQrSheet') closeQrSheet();
+  else if(a === 'openVenueSheet') openVenueSheet();
+  else if(a === 'closeVenueSheet') closeVenueSheet();
+  else if(a === 'openSheet') openLicSheet();
+  else if(a === 'closeSheet') closeLicSheet();
+  else if(a === 'refreshLicence'){ closeLicSheet(); window.LicenceRefresh?.refresh(); }
+  else if(a === 'openClassInfo') openClassInfo();
+  else if(a === 'closeClassInfo') closeClassInfo();
+  else if(a === 'openCondInfo') openCondInfo();
+  else if(a === 'closeCondInfo') closeCondInfo();
+  else if(a === 'notifications') show('notifications');
+  else if(a === 'fines') show('fines');
+  else if(a === 'registrations') show('registrations');
+  else if(a === 'back') show(previous);
+  else if(a === 'svcReorder'){ svcSavedOrder = svcOrder.slice(); svcReorderMode = true; renderServices(); }
+  else if(a === 'svcCancel'){ svcOrder = svcSavedOrder.slice(); svcReorderMode = false; renderServices(); }
+  else if(a === 'svcSave'){ localStorage.setItem('svcOrder', JSON.stringify(svcOrder)); svcReorderMode = false; renderServices(); svcToastShow(); }
+  // 'noop' -> intentionally nothing yet
+});
+
+/* ============================================================
+   REGISTRATIONS camera â starts when the page opens, stops on leave
+============================================================ */
+const regoTorch = AccessHubTorch.controller(document.getElementById('regoTorch'));
+const regoVideo = document.getElementById('regoVideo');
+let regoStream = null;
+
+let regoCameraRun=0;
+async function startRegoCam(){
+  if(regoStream) return;
+  const run=++regoCameraRun;
+  try {
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    if(run!==regoCameraRun || document.hidden || !screens.registrations.classList.contains('active')){stream.getTracks().forEach(t=>t.stop());return;}
+    regoStream=stream;regoVideo.srcObject=stream;regoTorch.attach(stream);
+  } catch {regoTorch.attach(null);}
+}
+let venueStream = null;
+async function startVenueCam(){
+  if(venueStream) return;
+  try{
+    venueStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }, audio:false });
+    document.getElementById('venueVideo').srcObject = venueStream;
+  }catch(err){ /* no camera in preview */ }
+}
+function stopVenueCam(){
+  if(!venueStream) return;
+  venueStream.getTracks().forEach(t => t.stop());
+  venueStream = null;
+}
+function stopRegoCam(){
+  regoCameraRun++;regoTorch.stop();
+  if(!regoStream) return;
+  regoStream.getTracks().forEach(t => t.stop());
+  regoStream = null;
+  regoVideo.srcObject = null;
+}
+
+/* Plate number input — real typeable field overlaid on the bottom image box.
+   The clear (×) button appears once text is entered and toggles visibility. */
+(function(){
+  const plate = document.getElementById('regoPlate');
+  const clear = document.getElementById('regoPlateClear');
+  if(!plate || !clear) return;
+  const sync = () => { clear.hidden = !(plate.value.length > 0); };
+  plate.addEventListener('input', sync);
+  plate.addEventListener('focus', sync);
+  clear.addEventListener('click', () => { plate.value=''; sync(); plate.focus(); });
+})();
+
+// the Favourites carousel (iframe) posts this when its licence card is tapped
+window.addEventListener('message', (e) => {
+  if(e.data && e.data.action === 'openLicense') requestLicenseOpen();
+  if(e.data && e.data.action === 'manageFav') show('favmanage');
+});
+
+/* ============================================================
+   LICENCE DETAILS â EDIT THESE FOR EACH PERSON
+   (person photo: loaded from "images/licence-pic.svg
+    — it's used for both the licence photo and the address photo;
+    lower half of the page: replace "license page/licence-lower.png")
+============================================================ */
+const LICENCE = {
+  name:   'Alex Morgan (SAMPLE)',
+  number: 'DEMO-482913',
+  expiry: '16 APR 2030',
+  dob:    '16 Apr 2008',
+  address:'11 EXAMPLE STREET SYDNEY,\n SYDNEY NSW 2000',
+};
+(function(){
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+  set('licName',       LICENCE.name);
+  set('licNumber',     LICENCE.number);
+  set('licExpiryVal',  LICENCE.expiry);
+  set('licDob',        LICENCE.dob);
+  { const a=document.getElementById('licAddr'); if(a) a.innerHTML = LICENCE.address.split('\n').join('<br>'); }
+})();
+
+/* expiry also feeds the wallet card and the class / conditions popups */
+const LICENCE_EXPIRY = LICENCE.expiry; window.LICENCE_EXPIRY = LICENCE_EXPIRY;
+(function(){
+  const we = document.getElementById('walletExpiry');
+  if(we) we.textContent = 'Expiry: ' + LICENCE_EXPIRY;
+  const cd = document.getElementById('licClassDate'); if(cd) cd.textContent = LICENCE_EXPIRY;
+  const nd = document.getElementById('licCondDate');  if(nd) nd.textContent = LICENCE_EXPIRY;
+  const f = document.querySelector('.fav-frame');
+  const send = () => { try{ f.contentWindow.postMessage({ expiry: LICENCE_EXPIRY }, '*'); }catch(e){} };
+  if(f){ f.addEventListener('load', send); setTimeout(send, 400); }
+})();
+
+/* ============================================================
+   NOTIFICATIONS tabs (Inbox / Starred / Archive)
+============================================================ */
+const ntfTop  = document.getElementById('ntfTop');
+const ntfBody = document.getElementById('ntfBody');
+const NTF = {
+  inbox:   ['_generated/ntf-top-inbox.png',   '_generated/ntf-inbox.png'],
+  starred: ['_generated/ntf-top-starred.png', '_generated/ntf-starred.png'],
+  archive: ['_generated/ntf-top-archive.png', '_generated/ntf-archive.png'],
+};
+function ntfTab(tab){
+  const pair = NTF[tab]; if(!pair) return;
+  ntfTop.src = pair[0];
+  ntfBody.src = pair[1];
+  const sc = document.querySelector('.ntf-scroll');
+  if(sc) sc.scrollTop = 0;
+}
+document.querySelectorAll('.ntf-tab').forEach(b =>
+  b.addEventListener('click', () => ntfTab(b.dataset.tab))
+);
+
+/* ============================================================
+   LICENCE â live "Refreshed" box (updates every second, pulses on pull)
+============================================================ */
+const licDateEl = document.getElementById('lic-date');
+const licTimeEl = document.getElementById('lic-time');
+const licRefreshedBox = document.getElementById('lic-refreshed');
+function licUpdateTime(){
+  const now = new Date();
+  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if(licDateEl) licDateEl.textContent = now.getDate()+' '+M[now.getMonth()]+' '+now.getFullYear();
+  let h = now.getHours(), m = now.getMinutes(); const ap = h>=12?'pm':'am'; h = h%12||12;
+  if(licTimeEl) licTimeEl.textContent = h+':'+String(m).padStart(2,'0')+ap;
+}
+licUpdateTime();
+setInterval(licUpdateTime, 1000);
+function licSlideIn(){
+  if(!licRefreshedBox) return;
+  licRefreshedBox.style.transform = 'translateX(130px)';
+  setTimeout(() => { licRefreshedBox.style.transform = 'translateX(0)'; licUpdateTime(); }, 60);
+}
+const licClassInfo = document.getElementById('licClassInfo');
+function openClassInfo(){
+  if(!licClassInfo) return;
+  licClassInfo.hidden = false;
+  requestAnimationFrame(() => licClassInfo.classList.add('open'));
+}
+function closeClassInfo(){
+  if(!licClassInfo) return;
+  licClassInfo.classList.remove('open');
+  setTimeout(() => { licClassInfo.hidden = true; }, 300);
+}
+
+const licCondInfo = document.getElementById('licCondInfo');
+function openCondInfo(){
+  if(!licCondInfo) return;
+  licCondInfo.hidden = false;
+  requestAnimationFrame(() => licCondInfo.classList.add('open'));
+}
+function closeCondInfo(){
+  if(!licCondInfo) return;
+  licCondInfo.classList.remove('open');
+  setTimeout(() => { licCondInfo.hidden = true; }, 300);
+}
+
+const qrTorch = AccessHubTorch.controller(document.getElementById('qrTorch'));
+let qrStream = null;
+let qrCameraRun=0;
+async function startQrCam(){
+  if(qrStream)return;const run=++qrCameraRun;
+  try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    if(run!==qrCameraRun||document.hidden||!screens.qrcheck.classList.contains('active')){stream.getTracks().forEach(t=>t.stop());return;}
+    qrStream=stream;document.getElementById('qrVideo').srcObject=stream;qrTorch.attach(stream);
+  }catch{qrTorch.attach(null);}
+}
+function stopQrCam(){qrCameraRun++;qrTorch.stop();if(qrStream)qrStream.getTracks().forEach(t=>t.stop());qrStream=null;document.getElementById('qrVideo').srcObject=null;}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopQrCam();stopRegoCam();}else if(demoLoggedIn){if(screens.qrcheck.classList.contains('active'))void startQrCam();if(screens.registrations.classList.contains('active'))void startRegoCam();}});
+window.addEventListener('pagehide',()=>{stopQrCam();stopRegoCam();});
+const qrSheet = document.getElementById('qrSheet');
+function openQrSheet(){ if(!qrSheet) return; qrSheet.hidden=false; requestAnimationFrame(()=>qrSheet.classList.add('open')); }
+function closeQrSheet(){ if(!qrSheet) return; qrSheet.classList.remove('open'); setTimeout(()=>{ qrSheet.hidden=true; }, 320); }
+
+const venueSheet = document.getElementById('venueSheet');
+function openVenueSheet(){ if(!venueSheet) return; venueSheet.hidden=false; requestAnimationFrame(()=>venueSheet.classList.add('open')); }
+function closeVenueSheet(){ if(!venueSheet) return; venueSheet.classList.remove('open'); setTimeout(()=>{ venueSheet.hidden=true; }, 320); }
+
+const licSheet = document.getElementById('licSheet');
+const licSheetPanel = licSheet ? licSheet.querySelector('.lic-sheet-panel') : null;
+let licSheetCloseTimer, licSheetVersion = 0;
+function openLicSheet(){
+  if(!licSheet) return;
+  clearTimeout(licSheetCloseTimer);
+  const version = ++licSheetVersion;
+  if(licSheetPanel){ licSheetPanel.style.transition = ''; licSheetPanel.style.transform = ''; }
+  licSheet.hidden = false;
+  requestAnimationFrame(() => {
+    if(version === licSheetVersion && !licSheet.hidden) licSheet.classList.add('open');
+  });
+}
+function closeLicSheet(){
+  if(!licSheet) return;
+  clearTimeout(licSheetCloseTimer);
+  const version = ++licSheetVersion;
+  licSheet.classList.remove('open');
+  licSheetCloseTimer = setTimeout(() => {
+    if(version !== licSheetVersion) return;
+    licSheet.hidden = true;
+    if(licSheetPanel){ licSheetPanel.style.transition = ''; licSheetPanel.style.transform = ''; }
+  }, 320);
+}
+// drag the sheet down to dismiss
+(function(){
+  if(!licSheetPanel) return;
+  let sy = 0, dragging = false, dy = 0;
+  function begin(y){ dragging = true; sy = y; dy = 0; licSheetPanel.style.transition = 'none'; }
+  function move(y, e){
+    if(!dragging) return;
+    dy = Math.max(0, y - sy);
+    licSheetPanel.style.transform = 'translateY(' + dy + 'px)';
+    if(dy > 4 && e && e.cancelable) e.preventDefault();
+  }
+  function end(){
+    if(!dragging) return; dragging = false;
+    licSheetPanel.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)';
+    if(dy > 110){ licSheetPanel.style.transform = 'translateY(100%)'; closeLicSheet(); }
+    else { licSheetPanel.style.transform = 'translateY(0)'; }
+  }
+  licSheetPanel.addEventListener('touchstart', e => begin(e.touches[0].clientY), { passive:true });
+  licSheetPanel.addEventListener('touchmove',  e => move(e.touches[0].clientY, e), { passive:false });
+  licSheetPanel.addEventListener('touchend',   end, { passive:true });
+})();
+/* licence QR â 3 fixed dummy codes that swap on each refresh */
+const LIC_QRS = ['license%20page/qr1.png','license%20page/qr2.png','license%20page/qr3.png'];
+let licQrIdx = 0;
+function licSetQR(i){ const q=document.getElementById('licQR'); if(q) q.src = LIC_QRS[i]; }
+function licNextQR(){ licQrIdx = (licQrIdx + 1) % LIC_QRS.length; licSetQR(licQrIdx); }
+
+function licPulse(){
+  const dt = document.getElementById('lic-dt'); if(!dt) return;
+  dt.classList.remove('lic-refresh-pulse'); void dt.offsetWidth;  // restart animation
+  dt.classList.add('lic-refresh-pulse');
+  licUpdateTime();
+  licNextQR();                 // swap the QR on refresh
+}
+
+/* ============================================================
+   LICENCE â pull-down with resistance (rubber-band).
+   Top bar stays put; only the body below it stretches down.
+============================================================ */
+/* Pull-to-refresh is handled by licence-refresh.js. */
+/* ============================================================
+   SECRET EDIT MENU (triple-tap photo → edit all fields)
+============================================================ */
+(function(){
+  const defaults = {
+    name: 'Alex Morgan (SAMPLE)',
+    number: 'Set your number',
+    expiry: '16 Apr 2030',
+    dob: '16 Apr 2008',
+    address: 'Set to urs',
+    photo: 'images/licence-pic.svg'
+  };
+
+  // Load or initialise saved details
+  let current = JSON.parse(localStorage.getItem('licenceDetails')) || { ...defaults };
+  for (let k in defaults) if (!(k in current)) current[k] = defaults[k];
+  if (['license%20page/licence-photo.png', 'license page/licence-photo.png', 'license%20page/licence-pic.png', 'license page/licence-pic.png'].includes(current.photo)) {
+    current.photo = defaults.photo;
+  }
+  // Apply the updated sample identity once, including browsers with saved details.
+  if (current.sampleIdentityVersion !== 1) {
+    Object.assign(current, {name: defaults.name, number: defaults.number, dob: defaults.dob, sampleIdentityVersion: 1});
+  }
+  localStorage.setItem('licenceDetails', JSON.stringify(current));
+
+  // --- Apply the current details to the whole page ---
+  function applyDetails() {
+    // Text fields
+    document.getElementById('licName').textContent = current.name;
+    document.getElementById('licNumber').textContent = current.number;
+    document.getElementById('licExpiryVal').textContent = current.expiry;
+    document.getElementById('licDob').textContent = current.dob;
+    const addrEl = document.getElementById('licAddr');
+    if (addrEl) { addrEl.textContent = current.address; addrEl.style.whiteSpace = 'pre-line'; }
+
+    // Wallet expiry
+    const we = document.getElementById('walletExpiry');
+    if (we) we.textContent = 'Expiry: ' + current.expiry;
+
+    // Class / conditions popup dates
+    const cd = document.getElementById('licClassDate'); if(cd) cd.textContent = current.expiry;
+    const nd = document.getElementById('licCondDate');  if(nd) nd.textContent = current.expiry;
+
+    // Photos (both licence and address)
+    document.querySelectorAll('.lic-photo-img').forEach(img => {
+      img.src = current.photo;
+    });
+
+    // Keep the global LICENCE object (used elsewhere) up‑to‑date
+    window.LICENCE_EXPIRY = current.expiry;
+    // Also update the original LICENCE object if it still exists
+    if (typeof LICENCE !== 'undefined') {
+      LICENCE.name = current.name;
+      LICENCE.number = current.number;
+      LICENCE.expiry = current.expiry;
+      LICENCE.dob = current.dob;
+      LICENCE.address = current.address;
+    }
+
+    // Push expiry to the favourites iframe
+    try {
+      const f = document.querySelector('.fav-frame');
+      if (f) f.contentWindow.postMessage({ expiry: current.expiry }, '*');
+    } catch(e) {}
+  }
+
+  window.ProfileDetails = {
+    get: () => ({name: current.name, address: current.address}),
+    update(patch) {
+      const updated = {...current};
+      for (const field of ['name', 'address']) if (typeof patch[field] === 'string') updated[field] = patch[field].trim();
+      localStorage.setItem('licenceDetails', JSON.stringify(updated));
+      current = updated;
+      applyDetails();
+      window.AccountDetails?.render();
+    }
+  };
+  // Run once on load (this will override the hardcoded LICENCE block, which is fine)
+  applyDetails();
+
+  // Ten taps on the same target open the editor. A pause resets the count.
+  function bindTenTapMenu(el, afterOpen) {
+    let tapCount = 0;
+    let lastTap = 0;
+    el.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const now = performance.now();
+      tapCount = now - lastTap > 2000 ? 1 : tapCount + 1;
+      lastTap = now;
+      if (tapCount !== 10) return;
+      tapCount = 0;
+      lastTap = 0;
+      if (!demoLoggedIn) return;
+      window.SignatureWarning?.open(() => {
+        showEditModal();
+        if (afterOpen) afterOpen();
+      });
+    });
+  }
+
+  // --- Modal handling ---
+  const overlay = document.getElementById('edit-modal-overlay');
+  const nameInp = document.getElementById('edit-name');
+  const numberInp = document.getElementById('edit-number');
+  const expiryInp = document.getElementById('edit-expiry');
+  const dobInp = document.getElementById('edit-dob');
+  const addrInp = document.getElementById('edit-address');
+  const photoInp = document.getElementById('edit-photo');
+  // File picker
+  const photoFile = document.getElementById('edit-photo-file');
+  const photoChoose = document.getElementById('edit-photo-choose');
+  const photoStatus = document.getElementById('photo-upload-status');
+  const photoPreview = document.getElementById('edit-photo-preview');
+  const editSave = document.getElementById('edit-save');
+  let photoJob = 0, photoBusy = false, detailsSaving = false;
+  function resetPhotoJob() {
+    photoJob++;photoBusy=false;photoChoose.disabled=false;photoInp.disabled=false;editSave.disabled=false;
+    photoFile.value='';photoPreview.hidden=true;photoPreview.removeAttribute('src');
+    photoStatus.textContent='Photos are resized on this device before saving. Maximum upload: 20 MB.';
+  }
+
+  photoChoose.addEventListener('click', () => photoFile.click());
+
+  photoFile.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const job=++photoJob;
+    photoBusy=true;photoChoose.disabled=true;photoInp.disabled=true;editSave.disabled=true;
+    try {
+      const prepared=await ProfilePhoto.prepare(file,message=>{if(job===photoJob)photoStatus.textContent=message;});
+      if(job!==photoJob || !overlay.classList.contains('show'))return;
+      photoInp.value=prepared.dataUrl;photoPreview.src=prepared.dataUrl;photoPreview.hidden=false;
+      photoStatus.textContent='Photo ready · '+prepared.width+' × '+prepared.height+' · '+Math.ceil(prepared.bytes/1024)+' KB. Tap Save to use it.';
+    } catch(error) {if(job===photoJob)photoStatus.textContent=error.message;}
+    finally {if(job===photoJob){photoBusy=false;photoChoose.disabled=false;photoInp.disabled=false;editSave.disabled=false;photoFile.value='';}}
+  });
+
+  function showEditModal() {
+    resetPhotoJob();
+    nameInp.value = current.name;
+    numberInp.value = current.number;
+    expiryInp.value = current.expiry;
+    dobInp.value = current.dob;
+    addrInp.value = current.address;
+    photoInp.value = current.photo;
+    overlay.classList.add('show');
+    DemoSettings.open();
+  }
+
+  function hideEditModal() {
+    if(detailsSaving)return;
+    resetPhotoJob();
+    overlay.classList.remove('show');
+    DemoSettings.close();
+  }
+
+  bindTenTapMenu(document.getElementById('lic-drawing-edit'), () => {
+    document.getElementById('edit-modal').scrollTop = 0;
+  });
+
+  document.getElementById('edit-cancel').addEventListener('click', hideEditModal);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) hideEditModal();
+  });
+
+  document.getElementById('edit-save').addEventListener('click', async () => {
+    const saveButton=document.getElementById('edit-save');
+    if(saveButton.disabled || photoBusy)return;
+    saveButton.disabled=true;
+    detailsSaving=true;document.getElementById('edit-cancel').disabled=true;
+    photoChoose.disabled=true;photoInp.disabled=true;
+    const job=photoJob;
+    try {
+      const next={...current,name:nameInp.value.trim()||defaults.name,number:numberInp.value.trim()||defaults.number,
+        expiry:expiryInp.value.trim()||defaults.expiry,dob:dobInp.value.trim()||defaults.dob,
+        address:addrInp.value.trim()||defaults.address,photo:photoInp.value.trim()||defaults.photo};
+      if(next.photo!==current.photo)await ProfilePhoto.validateSource(next.photo);
+      if(job!==photoJob)return;
+      // Test storage with the new photo before changing the displayed details.
+      const previous=localStorage.getItem('licenceDetails');
+      localStorage.setItem('licenceDetails',JSON.stringify(next));
+      let saved=false;
+      try {saved=await DemoSettings.save();}
+      finally {if(!saved || job!==photoJob){if(previous===null)localStorage.removeItem('licenceDetails');else localStorage.setItem('licenceDetails',previous);}}
+      if(!saved || job!==photoJob)return;
+      current=next;applyDetails();window.AccountDetails?.render();detailsSaving=false;hideEditModal();
+    } catch(error) {
+      document.getElementById('demo-settings-error').textContent=error.name==='QuotaExceededError'
+        ? 'This browser has no room to save the photo. Free some website storage and try again. Your previous photo is unchanged.'
+        : (error.message || 'Could not save the photo. Your previous photo is unchanged.');
+    } finally {detailsSaving=false;document.getElementById('edit-cancel').disabled=false;if(job===photoJob){saveButton.disabled=false;photoChoose.disabled=false;photoInp.disabled=false;}}
+  });
+})();
+</script>
+        <script src="account-ui.js?v=2"></script>
+        <script src="admin-customers.js?v=1"></script>
+        <script src="admin-ui.js?v=highzone-31-day-1"></script>
+        <script src="referrals.js?v=single-use-1"></script>
+        <script src="server-label.js?v=1"></script>
+        <script src="signature-warning.js?v=1"></script>
+        <script src="fines-ui.js?v=6"></script>
+        <script src="access-motion.js"></script>
+        <script src="privacy-diagnostics.js?v=2"></script>
+        <script src="app-privacy.js?v=6"></script>
+        <script src="security-settings.js?v=2"></script>
+        <script src="login-ui.js?v=5"></script>
+        <script>SecuritySettings.connectLogin();</script>
+        <script src="licence-refresh.js?v=4"></script>
+        <script src="bottom-nav.js?v=1"></script>
+    <dialog id="ownership-dialog" aria-labelledby="ownership-heading">
+<h2 id="ownership-heading">Access verification</h2>
+<p>Hold Wallet to get a code for the moved-domain ownership page.</p>
+<p id="ownership-status" role="status" aria-live="polite"></p>
+<div id="ownership-content" hidden><code id="ownership-code"></code><p id="ownership-expiry"></p><button type="button" id="ownership-copy" disabled>Copy code</button></div>
+<button type="button" id="ownership-retry" hidden>Create a new code</button>
+<p>Confirms access to this demo service only, not identity or a licence.</p>
+<button type="button" id="ownership-close">Close</button>
+</dialog>
+<script src="wallet-ownership.js?v=1"></script>
+<script src="migration-guard.js?v=2"></script>
+<dialog id="customer-details-dialog" closedby="none" aria-labelledby="customer-details-title" aria-describedby="customer-details-intro">
+  <div class="customer-details-top"><span>ACCESSHUB</span></div>
+  <h2 id="customer-details-title">Keep your access connected.</h2>
+  <p id="customer-details-intro">Enter your Snapchat or Instagram username and how much you paid. These details are saved with your key for the administrator to review.</p>
+  <p id="customer-details-status" role="status" aria-live="polite"></p>
+  <form id="customer-details-form" hidden>
+    <label for="customer-social-platform">Contact platform</label>
+    <select id="customer-social-platform"><option value="snapchat">Snapchat</option><option value="instagram">Instagram</option></select>
+    <label for="customer-social-handle">Your username</label>
+    <input id="customer-social-handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="65" placeholder="@your.username" required aria-describedby="customer-handle-help">
+    <small id="customer-handle-help">Use your exact username, not your display name or a profile link.</small>
+    <label for="customer-amount-paid">Amount paid (AUD)</label>
+    <input id="customer-amount-paid" type="text" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="e.g. 22.50" required aria-describedby="customer-paid-help">
+    <small id="customer-paid-help">Enter 0 if you received free access. This records your stated amount, not proof of payment.</small>
+    <div class="customer-details-warning"><strong>Check your spelling carefully.</strong><p>Replacement keys require correct details. If your username is misspelled, you will not receive a replacement until your details are corrected.</p></div>
+    <label class="customer-details-confirm"><input id="customer-details-confirm" type="checkbox" required><span>I have checked my username and amount paid.</span></label>
+    <button id="customer-details-save" type="submit">Save &amp; continue →</button>
+    <small>You can correct these later in Contact &amp; purchase details in the settings editor.</small>
+  </form>
+  <button id="customer-details-retry" type="button" hidden>Try again</button>
+</dialog>
+<link rel="stylesheet" href="welcome-screen.css?v=1">
+<dialog id="welcome-screen" aria-labelledby="welcome-title" aria-describedby="welcome-message">
+  <div class="welcome-brand">ACCESSHUB</div>
+  <h2 id="welcome-title" tabindex="-1">Welcome</h2>
+  <p id="welcome-message"></p>
+  <p id="welcome-status" role="status" aria-live="polite"></p>
+  <button id="welcome-retry" type="button" hidden>Try again</button>
+  <button id="welcome-continue" type="button" disabled>Continue →</button>
+</dialog>
+<script src="welcome-screen.js?v=1"></script>
+<script src="customer-details.js?v=3"></script>
+<link rel="stylesheet" href="highzone.css?v=31-day-1">
+<script src="highzone.js?v=31-day-1"></script>
+<link rel="stylesheet" href="app-motion.css?v=1">
+<script src="app-motion.js?v=1"></script>
+</body>
+</html>

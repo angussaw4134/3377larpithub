@@ -1,0 +1,21 @@
+#screen-license > .lic-topwrap { position:relative;flex-shrink:0; }
+#screen-license > .scroll { min-height:0;overscroll-behavior-y:none; }
+/* The percent-height app shell can retain a shorter height after an iOS launch
+   or toolbar change. Size this screen to the live viewport, without painting
+   a fixed footer colour or borrowing the physical screen's height. */
+@supports (height:100dvh) {
+  html:has(#screen-license.active), body:has(#screen-license.active), #app:has(#screen-license.active) { height:100dvh; }
+  #screen-license.active { height:100dvh;bottom:auto; }
+}
+#licRefresh { transition: opacity 160ms ease; }
+#licRefresh .lic-spinner { color: #707070; }
+#licRefresh .lic-spinner span { background: currentColor; }
+#lic-dt.lic-refresh-pulse { animation: licence-refresh-expand 800ms cubic-bezier(.25,.46,.45,.94); transform-origin: right top; }
+@keyframes licence-refresh-expand {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #licRefresh { transition: none; }
+  #licRefresh.spin .lic-spinner, #lic-dt.lic-refresh-pulse { animation: none; }
+}

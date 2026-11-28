@@ -1,0 +1,71 @@
+<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#121212;color:white;font-family:system-ui}main{position:relative;width:393px;height:852px;margin:auto;background:#22272a}h1{padding:60px 24px}</style><style>/* Fixed navigation geometry; only its indicator and colours animate. */
+:root {
+  --nav-art-h: max(58px, calc(min(100vw, var(--maxw, 430px)) / 7));
+  --nav-bottom-padding: env(safe-area-inset-bottom, 0px);
+  --nav-h: calc(var(--nav-art-h) + var(--nav-bottom-padding));
+}
+html.nav-short-viewport { --nav-bottom-padding: 0px; }
+#bottomnav {
+  --nav-index:0; position:absolute; left:0; right:0; bottom:0; z-index:40;
+  display:none; height:var(--nav-h); overflow:hidden; background:#121212;
+}
+#bottomnav.show {display:block;}
+#bottomnav .nav-indicator {
+  position:absolute; top:0; left:0; width:33.333333%; height:3px;
+  background:#ffb8c7; transform:translateX(calc(var(--nav-index) * 100%));
+  transition:transform .32s cubic-bezier(.22,1,.36,1); pointer-events:none;
+}
+#bottomnav .navhit {
+  position:absolute; top:3px; bottom:var(--nav-bottom-padding); width:33.333333%;
+  min-height:44px; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:4px; padding:5px 0 3px; margin:0;
+  border:0; background:transparent; color:#f2f2f2;
+  font:600 clamp(11px,3.1vw,14px)/1.1 -apple-system,BlinkMacSystemFont,sans-serif;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:color .22s ease,background-color .18s ease;
+}
+#bottomnav .nav-home {left:0;}
+#bottomnav .nav-services {left:33.333333%;}
+#bottomnav .nav-wallet {left:66.666667%;}
+#bottomnav .navhit svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+#bottomnav .navhit span {pointer-events:none;}
+#bottomnav .navhit[aria-current="page"] {color:#ffb8c7;}
+#bottomnav .navhit:active {background:#ffffff12;}
+#bottomnav .navhit:focus-visible {outline:2px solid #cfeaf7;outline-offset:-3px;}
+@media(prefers-reduced-motion:reduce) {
+ #bottomnav .nav-indicator,#bottomnav .navhit {transition:none!important;}
+}
+/* Persistent, text-only demo identification. No card or background. */
+html body #demo-watermark,
+html body #app-privacy-cover .app-privacy-demo,
+dialog[open]::after {
+  display:block!important; visibility:visible!important;
+  position:fixed; z-index:2147483647; left:50%; top:50%; bottom:auto;
+  width:max-content; max-width:calc(100% - 32px); margin:0; padding:0;
+  border:0; background:transparent; color:#ffdf00!important;
+  text-shadow:0 2px 4px #000,0 0 8px #000;
+  transform:translate(-50%,-50%);
+  font:800 clamp(28px,8vw,44px)/1.15 system-ui,sans-serif;
+  text-align:center; white-space:normal; pointer-events:none; user-select:none;
+}
+dialog[open]::after {content:"DEMO";}
+</style><main><h1 id="heading">Home</h1><nav id="bottomnav" class="show" aria-label="Main navigation">
+                <span class="nav-indicator" aria-hidden="true"></span>
+                <button class="navhit nav-home" data-nav="home" aria-label="Home" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v12h5v-7h3v7h5V9"/></svg><span>Home</span>
+                </button>
+                <button class="navhit nav-services" data-nav="services" aria-label="Services">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v11h16V10M3 10l2-7h14l2 7M8 3l-1 7m9-7 1 7M3 10q2 4 4 0 2.5 4 5 0 2.5 4 5 0 2 4 4 0"/></svg><span>Services</span>
+                </button>
+                <button class="navhit nav-wallet" data-nav="wallet" aria-label="Wallet">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-7 4h7v5h-7z"/></svg><span>Wallet</span>
+                </button>
+            </nav></main><div id="demo-watermark">DEMO</div><script>const bottomnav=document.getElementById("bottomnav");function updateBottomNav(name) {
+  const selected = name === 'svcdisaster' ? 'services' : name;
+  const order = ['home','services','wallet'];
+  bottomnav.style.setProperty('--nav-index', String(Math.max(0, order.indexOf(selected))));
+  bottomnav.querySelectorAll('[data-nav]').forEach(button => {
+    if (button.dataset.nav === selected) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+};bottomnav.querySelectorAll("button").forEach(b=>b.onclick=()=>{updateBottomNav(b.dataset.nav);document.getElementById("heading").textContent=b.textContent.trim()});</script></html>

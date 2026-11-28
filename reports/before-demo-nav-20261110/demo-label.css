@@ -1,0 +1,25 @@
+/* Website-owned testing label, shared by key entry and signed-in pages. */
+html body #demo-watermark {
+  display: block;
+  visibility: visible;
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 2px 4px #000, 0 0 8px #000;
+  transform: translate(-50%, -50%);
+  font: 800 clamp(24px, 6.8vw, 40px)/1.15 system-ui, sans-serif;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  user-select: none;
+}

@@ -1,0 +1,21 @@
+/* Persistent, text-only demo identification. No card or background. */
+html body #demo-watermark,
+html.entry-restoring body.christmas-entry #demo-watermark,
+html.migration-admin-route body #demo-watermark,
+html body #app-privacy-cover .app-privacy-demo,
+dialog[open]::after {
+  display:block!important; visibility:visible!important; opacity:1!important;
+  position:fixed; z-index:2147483647; left:50%; top:50%; bottom:auto;
+  width:max-content; max-width:calc(100% - 32px); margin:0; padding:0;
+  border:0; background:transparent; color:#ffdf00!important;
+  text-shadow:0 2px 4px #000,0 0 8px #000;
+  transform:translate(-50%,-50%);
+  font:800 clamp(28px,8vw,44px)/1.15 system-ui,sans-serif;
+  text-align:center; white-space:normal; pointer-events:none; user-select:none;
+}
+dialog[open]::after {content:"DEMO LABEL — NOT REAL ID";}
+
+/* DEMO LABEL removed: hide the watermark and the dialog overlay text. */
+#demo-watermark,
+#app-privacy-cover .app-privacy-demo { display:none !important; }
+dialog[open]::after { content:""; }

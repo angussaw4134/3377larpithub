@@ -1,0 +1,6 @@
+heic-to 1.6.7 — https://github.com/hoppergee/heic-to/tree/1.6.7
+Copyright and licensing: see heic-to-LICENSE.txt (LGPL-3.0).
+The unmodified CSP browser build is distributed here for local HEIC conversion.
+Corresponding source and build scripts: https://github.com/hoppergee/heic-to
+Underlying libheif source: https://github.com/strukturag/libheif
+Loaded only when native decoding of an iPhone HEIC/HEIF photo fails.

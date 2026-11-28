@@ -1,0 +1,7 @@
+Face ID symbol: Apple Inc.; vectorization by Premeditated.
+Source: https://commons.wikimedia.org/wiki/File:Face_ID_logo.svg
+Asset: https://upload.wikimedia.org/wikipedia/commons/c/c0/Face_ID_logo.svg
+The source lists this simple logo as PD-textlogo. Face ID is an Apple trademark.
+The SVG is unchanged. The page uses CSS to display it in white.
+This is a website button for the existing WebAuthn flow, not a native Apple UI
+component, Sign in with Apple, or an imitation of the system biometric dialog.

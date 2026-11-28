@@ -1,0 +1,80 @@
+/* Seasonal styling is scoped to the existing ten-tap settings menu. */
+#edit-modal-overlay {
+  background: rgba(12, 8, 17, .88);
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+#edit-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  padding: 20px;
+  border: 1px solid #4b7059;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at top right, #204936 0, transparent 320px), #0e211a;
+  color: #fff9ed;
+  box-shadow: 0 24px 90px #0009, 0 0 44px #8bd7aa14;
+  scrollbar-width: thin;
+  scrollbar-color: #53785f #0e211a;
+  scroll-padding-top: 20px;
+}
+#edit-modal-overlay.show #edit-modal { animation: christmas-menu-in .24s ease-out both; }
+#edit-modal .christmas-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -20px -20px 22px;
+  padding: 24px 20px;
+  border-bottom: 1px solid #385b46;
+  background: linear-gradient(125deg, #204332, #172e25);
+  border-radius: 23px 23px 0 0;
+}
+#edit-modal .christmas-tree { width: 66px; height: 66px; flex: 0 0 66px; filter: drop-shadow(0 4px 12px #8bd7aa33); }
+#edit-modal .christmas-menu-eyebrow { margin: 0 0 7px; color: #f2d38a; font-size: 10px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+#edit-modal h2 { margin: 0; font-size: 27px; line-height: 1.15; letter-spacing: -.7px; }
+#edit-modal .christmas-menu-caption { margin: 7px 0 0; color: #bdd2c3; font-size: 12px; line-height: 1.5; }
+#edit-modal label { color: #d3e3d7; font-size: 13px; margin-top: 16px; line-height: 1.45; }
+#edit-modal input, #edit-modal textarea {
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #47634f;
+  border-radius: 11px;
+  background: #091a14;
+  color: #fff9ed;
+  font-size: 16px;
+  accent-color: #f2d38a;
+}
+#edit-modal input::placeholder { color: #9ab7a5; }
+#edit-modal input:focus-visible, #edit-modal textarea:focus-visible, #edit-modal button:focus-visible {
+  outline: 2px solid #f2d38a;
+  outline-offset: 3px;
+}
+#edit-modal button { min-height: 44px; border-radius: 11px; cursor: pointer; touch-action: manipulation; }
+#edit-modal .demo-settings-section { margin-top: 24px; padding: 18px 14px; border: 1px solid #355140; border-radius: 16px; background: #172e23; }
+#edit-modal .demo-settings-section h3 { margin: 0 0 8px; color: #f2d38a; font-size: 17px; }
+#edit-modal .demo-settings-note { color: #bcd1c2; font-size: 12px; line-height: 1.6; }
+#edit-modal #signature-pad { background: #fffaf0; border: 1px solid #e5d3ab; border-radius: 12px; }
+#edit-modal #edit-photo-choose,
+#edit-modal .cancel,
+#edit-modal #passkey-setup,
+#edit-modal #passkey-remove { background: #274333 !important; color: #f5e7c9; border: 1px solid #526e57; padding: 10px 13px; }
+#edit-modal #passkey-remove[aria-checked="true"] { background: #f2d38a !important; color: #14291e; border-color: #f2d38a; }
+#edit-modal .settings-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+#edit-modal #demo-settings-error { color: #ffb5bd; }
+#edit-modal .actions { position: sticky; bottom: -20px; z-index: 3; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; background: #0e211a; padding: 16px 0 20px; margin: 14px 0 -20px; border-top: 1px solid #355140; }
+#edit-modal #edit-save { background: #f2d38a; color: #14291e; font-weight: 750; padding: 12px 16px; box-shadow: 0 4px 20px #f2d38a22; }
+#edit-modal #edit-save:disabled { opacity: .55; cursor: wait; }
+#edit-modal button:active { transform: translateY(1px); }
+@keyframes christmas-menu-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (max-width: 350px) {
+  #edit-modal { padding: 16px; }
+  #edit-modal .christmas-menu-header { margin: -16px -16px 18px; padding: 20px 16px; gap: 10px; }
+  #edit-modal .christmas-tree { width: 48px; height: 48px; flex-basis: 48px; }
+  #edit-modal h2 { font-size: 24px; }
+  #edit-modal .actions { bottom: -16px; margin-bottom: -16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #edit-modal-overlay.show #edit-modal { animation: none; }
+  #edit-modal-overlay { transition: none; }
+  #edit-modal button:active { transform: none; }
+}

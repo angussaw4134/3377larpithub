@@ -1,0 +1,50 @@
+/* Shared public offer and key-entry branding; never styles the signed-in app. */
+body.christmas-entry {
+  background: radial-gradient(ellipse at 15% 5%, #245b4355, transparent 55%), radial-gradient(ellipse at 100% 90%, #7b263244, transparent 50%), #091a16;
+  color: #fff9ed;
+}
+body.christmas-entry main { padding: 28px; border: 1px solid #3d6550; border-radius: 24px; background: #10271f; box-shadow: 0 24px 80px #0005; }
+body.christmas-entry small { color: #f2d38a; font-size: 11px; line-height: 1.6; letter-spacing: .1em; }
+body.christmas-entry button { background: #f2d38a; color: #14291e; }
+body.christmas-entry input { background: #091b15; border-color: #476b58; }
+body.christmas-entry a { color: #f2d38a; }
+body.christmas-entry input:focus-visible, body.christmas-entry button:focus-visible, .create-own-link:focus-visible { outline: 3px solid #f2d38a; outline-offset: 4px; }
+body.christmas-entry p, body.christmas-entry footer { color: #bfd2c5; }
+body.christmas-entry #entry-status { color: #f6dfaa; }
+.entry-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.create-own-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 9px 14px; border: 1px solid #58745b; border-radius: 12px; color: #f6dfaa; background: #f2d38a10; font: 600 13px/1.4 system-ui, sans-serif; text-decoration: none; }
+.create-own-link:hover { background: #f2d38a26; }
+#key-prompt-overlay .access-topline { align-items: flex-start; }
+#key-prompt-overlay .access-brand { display: block; color: #f6dfaa; letter-spacing: .03em; }
+#key-prompt-overlay .access-brand small { display: block; margin-top: 7px; color: #f2d38a; font-size: 10px; line-height: 1.5; letter-spacing: .08em; }
+#key-prompt-overlay .entry-links { align-items: stretch; flex-shrink: 0; }
+#key-prompt-overlay .access-admin-link { color: #f6dfaa; }
+#key-prompt-overlay { background: #091a16; }
+#key-prompt-overlay #key-submit { background: #f2d38a; color: #14291e; box-shadow: 0 8px 24px #f2d38a1a; }
+@media(max-width: 380px) {
+  body.christmas-entry { padding-left: 16px; padding-right: 16px; }
+  body.christmas-entry main { padding: 22px; }
+  #key-prompt-overlay .access-topline { gap: 10px; }
+  #key-prompt-overlay .create-own-link { padding: 9px 10px; font-size: 12px; }
+}
+
+/* Keep the existing asset URL so installed clients and bookmarks remain compatible. */
+body.christmas-entry main { position: relative; overflow: hidden; }
+body.christmas-entry main::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: repeating-linear-gradient(115deg,#b74755 0 18px,#f5e8cb 18px 26px,#427858 26px 44px,#f5e8cb 44px 52px); }
+#key-prompt-overlay .access-art { background: radial-gradient(ellipse at 78% 36%,#2d694c65,transparent 48%),radial-gradient(ellipse at 3% 6%,#963a4233,transparent 42%),#091a16; }
+#key-prompt-overlay #key-prompt-box { border-color:#52745a88; background:linear-gradient(145deg,#244735e6,#11271ff5 72%); }
+#key-prompt-overlay #key-prompt-box h2 span { color:#f2d38a; }
+#key-prompt-overlay .access-input-wrap { border-color:#759b7d66; background:#091a1444; }
+#key-prompt-overlay input::placeholder { color:#a4bbaa; }
+#key-prompt-overlay .access-intro,#key-prompt-overlay .access-footnote { color:#c0d1c4; }
+#key-prompt-overlay .welcome-kicker i { background:#e0c57f; box-shadow:0 0 0 5px #e0c57f13; }
+#key-prompt-overlay .welcome-tag { color:#f2d38a; border-color:#f2d38a44; background:#f2d38a0c; }
+#key-prompt-overlay .access-spark { background:#d7c880; }
+
+/* Christmas access-screen entrance. Existing-key restoration stays immediate. */
+@media (prefers-reduced-motion: no-preference) {
+ html:not(.entry-restoring) .christmas-entry main { animation: christmas-access-enter .48s cubic-bezier(.22,1,.36,1); }
+ .christmas-entry button { transition: transform .14s ease, opacity .18s ease; }
+ .christmas-entry button:active:not(:disabled) { transform: scale(.98); }
+}
+@keyframes christmas-access-enter { from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:none} }

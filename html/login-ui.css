@@ -1,0 +1,100 @@
+/* Page height and edge anchoring come from index.html, matching the supplied
+   working reference. Do not override the root with vh/dvh sizing here. */
+/* A viewport-fixed, opaque edge gives WebKit a solid colour to extend instead
+   of sampling scrollable content for its native scroll-edge blur. Keep this
+   outside #app and page transforms; this is a best-effort Web Clip workaround. */
+#ios-top-edge { display: none; }
+.ios-home-screen #ios-top-edge {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(6px, env(safe-area-inset-top, 0px));
+  background: #121212;
+  z-index: 29999;
+  pointer-events: none;
+}
+.topbar, .lic-topwrap, .lic-topbar, .personal-header, .fd-header-image {
+  background: #121212; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+#demo-watermark, #app-privacy-cover .app-privacy-demo {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 2px 4px #000, 0 0 8px #000;
+  transform: translate(-50%, -50%);
+  font: 800 clamp(26px, 7vw, 48px)/1.15 system-ui, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  user-select: none;
+}
+/* Face ID belongs to the OS. Never draw an imitation authentication pill. */
+#faceid-di { display: none !important; }
+#screen-splash { transition: none; }
+#screen-splash.pin-leaving { transform: none; }
+#screen-splash.login-exit-layer { display: flex; z-index: 100; pointer-events: none; }
+#pin-heading { transition: opacity .2s ease; }
+#pin-entry { transition: opacity .18s ease, transform .25s ease; }
+#pin-reset { top: 33%; font-size: clamp(12px,3.6cqw,15px); }
+#screen-splash.pin-has-error #pin-reset { top: 33%; }
+#pin-error { top: 36.7%; font-size: clamp(12px,3.5cqw,15px); }
+#passkey-login { position: absolute; top: 42%; left: 12%; width: 76%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 18px; border: 0; border-radius: 12px; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.25; font-weight: 600; cursor: pointer; background: transparent; transition: opacity .15s ease, transform .15s ease; -webkit-appearance: none; appearance: none; }
+#passkey-login img { width: 24px; height: 24px; flex: 0 0 24px; display: block; filter: invert(1); }
+#passkey-login:active:not(:disabled) { background: transparent; opacity: .7; transform: scale(.98); }
+#passkey-message { position: absolute; top: calc(42% + 46px); margin: 8px 0 0; left: 8%; width: 84%; color: #b9c9d0; text-align: center; font-size: 12px; line-height: 1.4; }
+#passkey-login:disabled { opacity: .6; cursor: wait; }
+#passkey-login:focus-visible, #passkey-setup:focus-visible, #passkey-remove:focus-visible { outline: 2px solid #cfeaf7; outline-offset: 3px; }
+#passkey-setup, #passkey-remove { display: block; min-height: 44px; border: 1px solid #acd8e955; border-radius: 12px; color: #cfeaf7; padding: 10px 14px; margin: 10px 0; cursor: pointer; }
+#passkey-login[hidden], #passkey-remove[hidden], #login-progress[hidden] { display: none; }
+#pin-keypad { min-height: 210px; height: 36%; padding-bottom: max(20px,env(safe-area-inset-bottom)); transition: transform .36s cubic-bezier(.22,1,.36,1), opacity .2s ease, visibility .36s; }
+#screen-splash.login-checking #pin-keypad { transform: translateY(100%); opacity: 0; visibility: hidden; pointer-events: none; }
+#screen-splash.login-checking #pin-entry { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+#screen-splash.login-checking #pin-reset, #screen-splash.login-checking #passkey-login { visibility: hidden; }
+#login-progress { position: absolute; top: 26%; left: 0; right: 0; display: flex; gap: 9px; justify-content: center; }
+#login-progress > span:not(.pin-accessible) { width: 8px; height: 8px; border-radius: 50%; background: #cfeaf7; animation: login-dot 1s ease-in-out infinite; }
+#login-progress > span:nth-child(2) { animation-delay: .12s; }
+#login-progress > span:nth-child(3) { animation-delay: .24s; }
+@keyframes login-dot { 0%,70%,100% { opacity:.35; transform:translateY(0); } 35% { opacity:1; transform:translateY(-4px); } }
+@media (max-height: 660px) { #passkey-login { top: 40%; } #passkey-message { top: calc(40% + 42px); font-size: 11px; } #pin-keypad { min-height: 180px; padding-top: 14px; } }
+@media (max-height: 480px) and (orientation: landscape) {
+ #screen-splash .login-img { display:none; }
+ #pin-heading { left:0; right:50%; top:8%; font-size:20px; }
+ #pin-entry { left:8%; width:34%; top:21%; }
+ #pin-reset, #screen-splash.pin-has-error #pin-reset { left:0; right:50%; top:47%; }
+ #pin-error { left:3%; right:53%; top:56%; }
+ #passkey-login { left:4%; width:42%; top:65%; }
+ #passkey-message { left:4%; width:42%; top:calc(65% + 38px); }
+ #pin-keypad { left:50%; height:100%; max-height:none; border-radius:20px 0 0 20px; }
+ #login-progress { right:50%; top:30%; }
+}
+@media (prefers-reduced-motion: reduce) { #screen-splash *, #screen-splash { animation:none!important; transition:none!important; } }
+
+/* Keep an accessible icon-only login button after registration. */
+#passkey-login-label[hidden], #passkey-setup[hidden] { display: none; }
+#passkey-remove[role="switch"] { display: flex; align-items: center; gap: 12px; }
+#passkey-remove[role="switch"]::before {
+  content: ''; width: 36px; height: 22px; border-radius: 12px;
+  background: radial-gradient(circle at 11px 50%, #fff 0 8px, transparent 9px), #666;
+  flex: 0 0 36px;
+}
+#passkey-remove[aria-checked="true"]::before {
+  background: radial-gradient(circle at 25px 50%, #fff 0 8px, transparent 9px), #287b57;
+}
+#passkey-remove:disabled { opacity: .5; cursor: default; }
+
+/* Give the PIN screen its own entrance without delaying activation checks. */
+@keyframes christmas-keypad-enter { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+ #screen-splash.active.pin-ready:not(.login-checking) #pin-keypad { animation:christmas-keypad-enter .5s cubic-bezier(.22,1,.36,1); }
+}

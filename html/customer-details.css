@@ -1,0 +1,22 @@
+#customer-details-dialog{box-sizing:border-box;color-scheme:dark;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 40px);margin:auto;padding:26px;border:1px solid #5a4136;border-radius:22px;background:#1b1818;color:#fff3ec;box-shadow:0 24px 90px #0008;overflow-y:auto;overscroll-behavior:contain;font:15px/1.55 system-ui,sans-serif}
+#customer-details-dialog::backdrop{background:#08080bcc}
+#customer-details-dialog[open]{display:block}
+#customer-details-dialog [hidden]{display:none!important}
+#customer-details-dialog .customer-details-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#ffc08c;font-size:10px;font-weight:750;letter-spacing:.1em}
+#customer-details-dialog h2{font-size:30px;letter-spacing:-.04em;line-height:1.12;margin:14px 0}
+#customer-details-dialog p{color:#c5b9b5;margin:0 0 16px}
+#customer-details-dialog label{display:block;font-weight:650;margin:16px 0 7px;font-size:13px}
+#customer-details-dialog :is(input[type=text],select){width:100%;min-height:48px;border:1px solid #60504b;border-radius:10px;padding:12px;background:#121111;color:#fff;font:16px system-ui,sans-serif;box-sizing:border-box}
+#customer-details-dialog small{display:block;color:#b3a7a3;font-size:12px;line-height:1.5;margin-top:7px}
+#customer-details-dialog .customer-details-warning{margin-top:20px;padding:14px;border:1px solid #a66637;border-radius:12px;background:#35251b;font-size:13px}
+#customer-details-dialog .customer-details-warning strong{color:#ffc793}
+#customer-details-dialog .customer-details-warning p{margin:6px 0 0;color:#e9ceba}
+#customer-details-dialog .customer-details-confirm{display:flex;align-items:flex-start;gap:10px;font-weight:400;color:#e7dcd6;cursor:pointer}
+#customer-details-confirm{width:20px;height:20px;flex-shrink:0;margin:1px 0 0;accent-color:#ffb677}
+#customer-details-save,#customer-details-retry{background:#ffb677;color:#28170d;border-radius:12px;min-height:48px;padding:13px 18px;width:100%;font-weight:750;margin-top:12px}
+#customer-details-dialog button{cursor:pointer}
+#customer-details-dialog button:disabled{opacity:.5;cursor:wait}
+#customer-details-dialog :is(input,select,button):focus-visible{outline:3px solid #ffca9f;outline-offset:3px}
+#customer-details-status:empty{display:none}
+#customer-details-status{font-size:13px;padding:12px;border-radius:10px;background:#302525}
+@media(max-height:700px){#customer-details-dialog{padding:18px;max-height:calc(100dvh - 24px)}#customer-details-dialog h2{font-size:25px}}

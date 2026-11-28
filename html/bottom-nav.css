@@ -1,0 +1,64 @@
+/* Keep the image's icons AND labels (first 200 of 349 source pixels).
+   Crop only the unused tail. Never enlarge the page to move navigation. */
+:root {
+  --nav-art-h: calc(min(100vw, var(--maxw, 430px)) / 7);
+  --nav-bottom-padding: env(safe-area-inset-bottom, 0px);
+  --nav-h: calc(var(--nav-art-h) + var(--nav-bottom-padding));
+}
+/* On the affected Home Screen layout, the web viewport ends above the system
+   bottom region. Avoid reserving a second bottom inset within the image. */
+html.nav-short-viewport { --nav-bottom-padding: 0px; }
+#bottomnav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  height: var(--nav-h);
+  overflow: hidden;
+  background: #121212;
+}
+#bottomnav.show { display: block; }
+#bottomnav img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 0 42.69341% 0);
+  pointer-events: none;
+}
+#bottomnav .navhit {
+  position: absolute;
+  top: 0;
+  bottom: var(--nav-bottom-padding);
+  width: 33.333%;
+  min-height: 44px;
+}
+#bottomnav .nav-home { left: 0; }
+#bottomnav .nav-services { left: 33.333%; }
+#bottomnav .nav-wallet { left: 66.666%; }
+#bottomnav .navhit:focus-visible { outline: 2px solid #cfeaf7; outline-offset: -3px; }
+
+/* Original artwork stays in place; fade colours and slide only the selection line. */
+#bottomnav { --nav-index:0; }
+#bottomnav .nav-art {
+  clip-path:inset(4.3% 0 42.69341% 0);
+  opacity:0;
+  transition:opacity .22s ease;
+}
+#bottomnav[data-active="home"] .nav-art-home,
+#bottomnav[data-active="services"] .nav-art-services,
+#bottomnav[data-active="wallet"] .nav-art-wallet { opacity:1; }
+#bottomnav .nav-indicator {
+  position:absolute; top:0; left:0; width:33.333333%;
+  height:calc(min(100vw,var(--maxw,430px)) * 15 / 1400);
+  background:#ffb8c7; transform:translateX(calc(var(--nav-index) * 100%));
+  transition:transform .32s cubic-bezier(.22,1,.36,1); pointer-events:none;
+}
+#bottomnav .navhit { border:0; padding:0; background:transparent; cursor:pointer; }
+@media(prefers-reduced-motion:reduce) {
+  #bottomnav .nav-art,#bottomnav .nav-indicator {transition:none!important;}
+}

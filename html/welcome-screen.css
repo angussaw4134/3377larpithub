@@ -1,0 +1,12 @@
+#welcome-screen{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 40px);margin:auto;padding:32px;border:1px solid #34445d;border-radius:24px;color:#f4f7ff;background:#132034;box-shadow:0 24px 80px #0008;overflow:auto;font:16px/1.6 system-ui,sans-serif;color-scheme:dark}
+#welcome-screen::backdrop{background:#070e1be8}
+#welcome-screen .welcome-brand{font-size:11px;font-weight:750;letter-spacing:.18em;color:#96b7e8}
+#welcome-screen h2{font-size:32px;line-height:1.15;letter-spacing:-.035em;margin:18px 0;overflow-wrap:anywhere}
+#welcome-message{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e4f5}
+#welcome-status{font-size:14px;color:#b7cae4}
+#welcome-status:empty,#welcome-screen [hidden]{display:none!important}
+#welcome-screen button{display:block;width:100%;border:0;border-radius:12px;padding:15px;margin-top:16px;background:#9ec7ff;color:#102039;font:700 16px system-ui,sans-serif;cursor:pointer}
+#welcome-screen button:disabled{opacity:.4;cursor:wait}
+#welcome-screen :focus-visible{outline:3px solid #fff;outline-offset:4px}
+#welcome-title:focus{outline:none}
+@media(max-width:360px){#welcome-screen{padding:22px}#welcome-screen h2{font-size:27px}}

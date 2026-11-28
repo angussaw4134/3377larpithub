@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17131b">
+<title>AccessHub — Demo account</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17131b;color:#faf2f5;font:16px/1.6 system-ui,-apple-system,sans-serif;min-height:100dvh;background-image:radial-gradient(ellipse at top right,#55223855,transparent 60%)}
+main{max-width:620px;margin:auto;padding:28px 24px 52px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid #ffffff18}.brand{font-size:23px;font-weight:750;letter-spacing:-1px}.brand span{font-weight:400;color:#d9b6c6}.badge{background:#ffc9d5;color:#4b1830;font-weight:800;letter-spacing:.15em;font-size:12px;padding:6px 14px;border-radius:7px}.eyebrow{font-size:11px;letter-spacing:.16em;color:#ed9bb4;font-weight:700;margin:35px 0 8px}h1{font-size:36px;line-height:1.15;letter-spacing:-1.5px;margin:0 0 14px}.intro{color:#b5a0ad;font-size:14px;margin:0 0 28px}.profile{padding:28px 22px;background:#241c28;border:1px solid #ffffff15;border-radius:20px;text-align:center}.profile img{height:72px;width:72px;border-radius:50%;border:1px solid #ffffff28;object-fit:contain}.profile h2{font-size:20px;margin:12px 0 2px}.profile p{margin:0;color:#c6acbb;overflow-wrap:anywhere;font-size:15px}.local{display:inline-block;font-size:11px;color:#e2a4bb;background:#ff789b0a;border:1px solid #ff789b25;border-radius:20px;padding:4px 11px;margin-top:18px}form{margin-top:22px;padding:25px 22px;border:1px solid #ffffff15;border-radius:20px;background:#241c2855}form h2{font-size:17px;margin:0 0 5px}form p{font-size:13px;color:#ad96a5;margin:0 0 20px}label{display:block;font-size:12px;font-weight:650;color:#e7cbd7;margin-bottom:8px}input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;background:#17131b;border:1px solid #79556b;color:#fff;outline:none}input:focus{border-color:#ff94b3;box-shadow:0 0 0 3px #ff94b317}button{width:100%;padding:13px 16px;margin-top:16px;border:0;border-radius:10px;background:#ff7099;color:#26131d;font:700 14px/1.5 system-ui;cursor:pointer}button:hover{background:#ff90af}button:focus-visible{outline:3px solid white;outline-offset:4px}#status{min-height:22px;margin:12px 0 0;color:#f6bdd2;font-size:13px}.soon{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;padding:20px 22px;border:1px solid #ffffff15;border-radius:16px}.soon h2{font-size:14px;margin:0}.soon p{font-size:12px;margin:3px 0 0;color:#ac93a3}.soon span{font-size:10px;white-space:nowrap;color:#e6abc1;border:1px solid #9e667e;border-radius:6px;padding:4px 8px}footer{font-size:12px;color:#a28a99;text-align:center;margin-top:27px}footer strong{color:#d3b3c3} @media(max-width:380px){main{padding:20px 16px 36px}h1{font-size:31px}.soon{padding:18px 16px}}
+</style>
+<link rel="stylesheet" href="/demo-label.css?v=4">
+</head>
+<body>
+
+<main>
+ <header><div class="brand">access<span>hub</span></div></header>
+ <p class="eyebrow">YOUR SAMPLE PROFILE</p>
+ <h1>A space for your details.</h1>
+ <p class="intro">Try the account layout with a sample email. This demo is not connected to a real account or government service.</p>
+ <section class="profile" aria-labelledby="profile-heading">
+  <img src="../images/demo-profile.png" alt="Profile icon" width="72" height="72">
+  <h2 id="profile-heading">Demo account</h2>
+  <p id="profile-email">alexmorgan@icloud.com</p>
+  <span class="local">Saved on this browser only</span>
+ </section>
+ <form id="email-form">
+  <h2>Edit your demo email</h2>
+  <p>Updates the label above. No email is sent and no account details are changed elsewhere.</p>
+  <label for="demo-email">Display email</label>
+  <input id="demo-email" type="email" value="alexmorgan@icloud.com" maxlength="254" autocomplete="off" spellcheck="false" required aria-describedby="status">
+  <button type="submit">Save demo email</button>
+  <p id="status" role="status" aria-live="polite"></p>
+ </form>
+ <section class="soon"><div><h2>Your own signature</h2><p>A little more personal.</p></div><span>COMING SOON</span></section>
+ <footer><strong>DEMO · NOT VALID ID</strong><br>AccessHub interface preview</footer>
+</main>
+<script>
+(() => {
+ const storageKey = 'accessHubDemoAccountEmail';
+ const field = document.getElementById('demo-email');
+ const label = document.getElementById('profile-email');
+ const status = document.getElementById('status');
+ try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved && saved.length <= 254) {
+   field.value = saved;
+   if (field.checkValidity()) label.textContent = saved;
+   else field.value = label.textContent;
+  }
+ } catch { status.textContent = 'Browser storage is unavailable. Changes will last for this page visit.'; }
+ document.getElementById('email-form').addEventListener('submit', event => {
+  event.preventDefault();
+  field.value = field.value.trim();
+  if (!field.reportValidity()) return;
+  label.textContent = field.value;
+  try {
+   localStorage.setItem(storageKey, field.value);
+   status.textContent = 'Demo email saved on this browser.';
+  } catch { status.textContent = 'Updated for this visit. Browser storage is unavailable.'; }
+ });
+})();
+</script>
+</body>
+</html>

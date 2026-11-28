@@ -1,0 +1,33 @@
+/* Presentation-only transitions; no waits added to requests or image loading. */
+@media (prefers-reduced-motion: no-preference) {
+  #screen-splash.active.pin-ready:not(.login-checking) #pin-heading {
+    animation: app-login-enter .48s cubic-bezier(.22,1,.36,1) both;
+  }
+  #screen-splash.active.pin-ready:not(.login-checking):not(.pin-has-error) #pin-entry {
+    animation: app-login-enter .5s .04s cubic-bezier(.22,1,.36,1) both;
+  }
+  #screen-splash.active.pin-ready:not(.login-checking) #passkey-login {
+    animation: app-login-enter .5s .08s cubic-bezier(.22,1,.36,1) both;
+  }
+  #screen-splash.active.pin-ready:not(.login-checking) #pin-keypad {
+    animation: christmas-keypad-enter .55s cubic-bezier(.22,1,.36,1);
+  }
+  #highzone-menu[open], #welcome-screen[open], #customer-details-dialog[open] {
+    animation: app-dialog-enter .26s cubic-bezier(.22,1,.36,1);
+  }
+  #highzone-menu[open]::backdrop, #welcome-screen[open]::backdrop {
+    animation: app-backdrop-enter .22s ease-out;
+  }
+  #key-prompt-box { animation: app-dialog-enter .42s cubic-bezier(.22,1,.36,1); }
+  #highzone-menu button, .pin-key, #welcome-continue, #key-submit {
+    transition: transform .14s ease, background-color .18s ease, opacity .18s ease;
+  }
+  #highzone-menu button:active, .pin-key:active, #welcome-continue:active, #key-submit:active {
+    transform: scale(.975);
+  }
+  #bottomnav .navhit { transition: background-color .18s ease; }
+  #bottomnav .navhit:active { background-color: #ffffff12; }
+}
+@keyframes app-login-enter { from {opacity:0;transform:translateY(9px)} to {opacity:1;transform:translateY(0)} }
+@keyframes app-dialog-enter { from {opacity:0;transform:translateY(12px) scale(.985)} to {opacity:1;transform:none} }
+@keyframes app-backdrop-enter { from {opacity:0} to {opacity:1} }

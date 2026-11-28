@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" style="background:#121212;color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#121212">
+<link rel="apple-touch-icon" href="/logo.png">
+<title>𝖲ervice NSW</title>
+<script>
+try {
+  if (new URLSearchParams(location.search).get('migrationAdmin') !== '1' && localStorage.getItem('demoActivationToken')) {
+    document.documentElement.classList.add('entry-restoring');
+  }
+} catch {}
+</script>
+<link rel="stylesheet" href="access-halloween.css?v=christmas-motion-2">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#121212;color:#f4f5f7;font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+main{width:min(100%,420px)}.mark{width:54px;height:54px;margin-bottom:30px}small{display:block;letter-spacing:.14em;color:#aab7c2}h1{font-size:36px;letter-spacing:-.04em;line-height:1.15;margin:12px 0}p{color:#b3bdc7}label{display:block;margin:22px 0 7px;font-weight:600}input,button{font:inherit;border-radius:12px;width:100%;padding:15px}input{border:1px solid #49525b;background:#1e2328;color:white;min-width:0}input:focus-visible,button:focus-visible{outline:3px solid #a3dff8;outline-offset:3px}button{border:0;background:#c8ecfb;color:#112935;font-weight:700;cursor:pointer;margin-top:24px}button:disabled{opacity:.55;cursor:wait}a{color:#b8dbea}footer{margin-top:32px;font-size:13px;color:#aab7c2}#entry-status{min-height:26px;color:#d3e9f4}[hidden]{display:none!important}
+</style>
+<style>
+#entry-loading{display:none}.entry-restoring body{background:#111}.entry-restoring main{display:none}.entry-restoring #entry-loading{display:flex;align-items:center;gap:12px;color:#d1c6d1;font:14px/1.5 system-ui,sans-serif;min-height:100svh}.entry-loading-dot{width:8px;height:8px;border-radius:50%;background:#f2d38a;animation:entry-pulse 1.2s ease-in-out infinite}@keyframes entry-pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.entry-loading-dot{animation:none}}
+</style>
+<script src="/access-entry.js?v=owner-only-1" defer></script>
+<link rel="stylesheet" href="/demo-label.css?v=1">
+</head>
+<body class="christmas-entry"><div id="demo-watermark">Testing Phase Demo build</div><div id="entry-loading" role="status" aria-live="polite"><span class="entry-loading-dot" aria-hidden="true"></span>Opening AccessHub…</div><main>
+<img class="mark" src="/accesshub-mark.svg" alt="">
+<small>AccessHub Christmas edition</small>
+<h1 id="entry-heading">Welcome back.</h1>
+<p id="entry-description">Enter your access key to open your preview.</p>
+<form id="entry-form">
+<label id="entry-label" for="entry-key">Access key</label>
+<input id="entry-key" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="200">
+<div id="entry-referral"><label for="entry-referral-code">Referral code <span style="font-weight:400">(optional)</span></label><input id="entry-referral-code" autocomplete="off" autocapitalize="characters" maxlength="32"></div>
+<button id="entry-submit">Continue</button>
+</form>
+<p id="entry-status" role="status" aria-live="polite"></p>
+<footer><nav class="entry-links" aria-label="More options"><a id="entry-switch" href="/?migrationAdmin=1">Administrator</a><a class="create-own-link" href="https://accesshub-licensing.fejiofasj.workers.dev/servers">Create your own <span aria-hidden="true">↗</span></a><a href="faq.html">Help & FAQ</a></nav><p>This is a demonstration service. Activation records your IP, approximate region and browser/device type. Signed-in activity records visit counts, last-seen time and the current screen for access support.</p></footer>
+</main></body></html>

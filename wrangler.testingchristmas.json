@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "testingchristmas",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "html",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ACCESS_STORE",
+        "class_name": "AccessStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "AccessStore"
+      ]
+    }
+  ],
+  "vars": {},
+  "account_id": "6817906d00c7354dded8e1522d35c29a",
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "_headers"
+      ],
+      "fallthrough": false
+    }
+  ]
+}
