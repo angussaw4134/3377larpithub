@@ -1,0 +1,12 @@
+{
+  "appId": "com.larpithub.app",
+  "appName": "Larpithub",
+  "webDir": "html",
+  "server": {
+    "url": "https://3377larpithub.fejiofasj.workers.dev",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "larpithub-app",
+  "version": "1.0.0",
+  "description": "Larpithub iOS app wrapping the Cloudflare Workers site",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync ios",
+    "build": "echo \"No build step needed; html/ is served directly by Cloudflare Workers\"",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
