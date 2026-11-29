@@ -2,43 +2,38 @@ name: iOS Build
 
 on:
   workflow_dispatch:
-    branches: [main]
   push:
     branches: [main]
-    paths: ['.github/workflows/ios.yml', 'html/**', 'capacitor.config.json']
+    paths: ['.github/workflows/ios.yml', 'html/**', 'capacitor.config.json', 'package*.json']
+
+permissions:
+  contents: read
 
 jobs:
   build-ios:
     runs-on: macos-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-
       - name: Install dependencies
-        run: npm ci
-
-      - name: Add iOS platform
-        run: npx cap add ios --force
-
-      - name: Sync web assets
-        run: npx cap sync ios
-
-      - name: Build iOS app
-        uses: mobile-actions/build-ios@v2
-        with:
-          scheme: App
-          configuration: Release
-          export-method: development
-          export-options-plist: ./exportOptions.plist
-
-      - name: Upload .ipa
-        uses: actions/upload-artifact@v4
+        run: |
+          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
+      - name: Generate iOS project
+        run: npx cap add ios
+      - name: Build unsigned iPhone app
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          test -x Payload/App.app/App
+          zip -qry Larpithub-unsigned.ipa Payload
+          unzip -tq Larpithub-unsigned.ipa
+      - uses: actions/upload-artifact@v4
         with:
           name: Larpithub-ipa
-          path: Larpithub.ipa
+          path: Larpithub-unsigned.ipa
+          if-no-files-found: error
